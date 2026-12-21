@@ -1,3 +1,4 @@
+import { crewCause, nightCrew } from "./crew.ts";
 import type { RunLogger } from "./logger.ts";
 import type { StepStore } from "./step-store.ts";
 import { StepWorker } from "./step-worker.ts";
@@ -61,11 +62,15 @@ function stepExecutor(opts: PassOptions, stages: readonly string[]): (step: Step
   };
 }
 
+/** Stops a repo's crew after a failed step. The step's own error is already logged. */
+class StageFailed extends Error {}
+
 /**
- * Run every {repo, stage} step once, each as an Omega durable run. Steps already done in the store are
- * skipped, so a restarted process continues where the last one stopped. A step left running by a crash is
- * recovered by Omega's worker, and one that failed is submitted again. If a stage fails, the later stages
- * of that repo are skipped for this pass; other repos carry on.
+ * Send one Omega crew (Scout, Fixer, Reporter) to each repo. Every crew task is a {repo, stage} step that
+ * runs as an Omega durable run. Steps already done in the store are skipped, so a restarted process
+ * continues where the last one stopped. A step left running by a crash is recovered by Omega's worker, and
+ * one that failed is submitted again. If a stage fails, the later stages of that repo are skipped for this
+ * pass; other repos carry on.
  */
 export async function runPass(opts: PassOptions): Promise<PassSummary> {
   const { repos, handlers, store, logger } = opts;
@@ -73,28 +78,34 @@ export async function runPass(opts: PassOptions): Promise<PassSummary> {
   const worker = new StepWorker({ store, execute: stepExecutor(opts, stages), staleAfterMs: opts.staleAfterMs });
   const summary: PassSummary = { done: 0, skipped: 0, failed: 0 };
 
-  async function skipReason(step: StepId, blockedBy: string | undefined): Promise<string | undefined> {
-    if (await store.isDone(step)) return "already done";
-    if (blockedBy) return `earlier stage ${blockedBy} failed`;
-    return handlers[step.stage] ? undefined : "no handler";
+  function skip({ repo, stage }: StepId, reason: string): Json {
+    summary.skipped++;
+    logger.stepSkip(repo, stage, reason);
+    return { repo, stage, status: "skipped", reason };
+  }
+
+  async function runStage(step: StepId): Promise<Json> {
+    if (await store.isDone(step)) return skip(step, "already done");
+    if (!handlers[step.stage]) return skip(step, "no handler");
+    const record = await worker.run(step);
+    if (record.status !== "done") {
+      summary.failed++;
+      throw new StageFailed(step.stage);
+    }
+    summary.done++;
+    return { ...step, status: "done" };
   }
 
   for (const { name: repo } of repos) {
-    let blockedBy: string | undefined;
-    for (const stage of stages) {
-      const step = { repo, stage };
-      const reason = await skipReason(step, blockedBy);
-      if (reason) {
-        summary.skipped++;
-        logger.stepSkip(repo, stage, reason);
-        continue;
-      }
-      const record = await worker.run(step);
-      if (record.status === "done") {
-        summary.done++;
-      } else {
-        summary.failed++;
-        blockedBy = stage;
+    try {
+      await nightCrew(stages, (stage) => runStage({ repo, stage })).kickoff({ repo });
+    } catch (err) {
+      const cause = crewCause(err);
+      if (!(cause instanceof StageFailed)) throw cause;
+      const failed = cause.message;
+      for (const stage of stages.slice(stages.indexOf(failed) + 1)) {
+        const step = { repo, stage };
+        skip(step, (await store.isDone(step)) ? "already done" : `earlier stage ${failed} failed`);
       }
     }
   }

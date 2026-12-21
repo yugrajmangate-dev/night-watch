@@ -8,8 +8,12 @@ export const LINK_TIMEOUT_MS = 10_000;
 const MAX_LINKS = 100;
 const CONCURRENCY = 5;
 
+export function readmeName(dir: string): string | undefined {
+  return readdirSync(dir).find((file) => /^readme(\.md|\.markdown)?$/i.test(file));
+}
+
 function readReadme(dir: string): string | undefined {
-  const name = readdirSync(dir).find((file) => /^readme(\.md|\.markdown)?$/i.test(file));
+  const name = readmeName(dir);
   return name ? readFileSync(join(dir, name), "utf8") : undefined;
 }
 
@@ -18,7 +22,7 @@ const CODE = /^(```|~~~)[^\n]*\n[\s\S]*?^\1|`[^`\n]+`/gm;
 const URL_IN_TEXT = /https?:\/\/(?:[^\s<>"'`()[\]]|\([^\s()]*\))+/g;
 
 /** Hosts that only make sense on the reader's machine, or that are placeholders. */
-function isPublicUrl(url: string): boolean {
+export function isPublicUrl(url: string): boolean {
   if (!URL.canParse(url)) return false;
   const host = new URL(url).hostname;
   if (/^(\[|127\.|10\.|0\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)) return false;
@@ -32,7 +36,7 @@ export function extractLinks(readme: string): string[] {
 
 type LinkState = "alive" | "dead" | "unclear" | "unreachable";
 
-async function headLink(url: string, fetchFn: typeof fetch): Promise<{ url: string; state: LinkState; detail: string }> {
+export async function headLink(url: string, fetchFn: typeof fetch): Promise<{ url: string; state: LinkState; detail: string }> {
   try {
     const res = await fetchFn(url, {
       method: "HEAD",
@@ -54,6 +58,7 @@ export async function checkLinks(dir: string, fetchFn: typeof fetch = fetch): Pr
   const readme = readReadme(dir);
   if (readme === undefined) return notRun("links", "skipped", "no README");
   const all = extractLinks(readme);
+  if (all.length === 0) return checked("links", [], "no public links in the README");
   const links = all.slice(0, MAX_LINKS);
 
   const results: Awaited<ReturnType<typeof headLink>>[] = [];
@@ -87,10 +92,48 @@ export function readmeScripts(readme: string): string[] {
   return [...new Set([...runs, ...short].map((name) => name.replace(/[.:-]+$/, "")))];
 }
 
-/** Upper-case names with an underscore that appear in code. Prose is ignored. */
+const ENV_NAME = "[A-Z][A-Z0-9]*_[A-Z0-9_]*[A-Z0-9]";
+
+/** Ways code uses an env var: NAME=value, process.env.NAME, process.env["NAME"], $NAME and ${NAME}. */
+const ENV_IN_CODE = [
+  new RegExp(`(?<![\\w./$-])(${ENV_NAME})=(?!=)`, "g"),
+  new RegExp(`\\benv(?:\\.|\\[["'])(${ENV_NAME})\\b`, "g"),
+  new RegExp(`\\$\\{?(${ENV_NAME})\\b`, "g"),
+];
+
+function captures(text: string, pattern: RegExp): string[] {
+  return [...text.matchAll(pattern)].map((m) => m[1] as string);
+}
+
+/** Names in the first column of tables whose first heading speaks of variables. */
+function envTableNames(readme: string): string[] {
+  const names: string[] = [];
+  let inEnvTable = false;
+  let previousWasRow = false;
+  for (const line of readme.split("\n")) {
+    const isRow = line.trimStart().startsWith("|");
+    const first = isRow ? (line.split("|")[1] ?? "").trim() : "";
+    if (isRow && !previousWasRow) inEnvTable = /\b(variables?|env|environment)\b/i.test(first);
+    else if (isRow && inEnvTable) names.push(...captures(first, new RegExp(`^\`?(${ENV_NAME})\`?$`, "g")));
+    previousWasRow = isRow;
+  }
+  return names;
+}
+
+/** Names in inline code of their own, on a line that speaks of setting them: "Set `API_TOKEN` first". */
+function envNamesInProse(readme: string): string[] {
+  const lines = readme.split("\n").filter((line) => /\b(set|export|env|environment|variables?)\b/i.test(line));
+  return captures(lines.join("\n"), new RegExp(`\`(${ENV_NAME})\``, "g"));
+}
+
+/**
+ * UPPER_SNAKE names the README uses as env vars. The shape of a name is not enough: file names such as
+ * docs/PROJECT_STATUS.md and plain constants look the same.
+ */
 export function readmeEnvVars(readme: string): string[] {
   const code = (readme.match(CODE) ?? []).join("\n");
-  return [...new Set(code.match(/\b[A-Z][A-Z0-9]*_[A-Z0-9_]*[A-Z0-9]\b/g) ?? [])];
+  const inCode = ENV_IN_CODE.flatMap((pattern) => captures(code, pattern));
+  return [...new Set([...inCode, ...envTableNames(readme), ...envNamesInProse(readme)])];
 }
 
 function exampleEnvVars(dir: string): string[] | undefined {

@@ -1,0 +1,425 @@
+{
+  "repo": "attest",
+  "model": "google:gemini-3.5-flash-lite",
+  "agentError": null,
+  "calledByAgent": [
+    "sync",
+    "outdated",
+    "audit",
+    "tests",
+    "links",
+    "docs_drift"
+  ],
+  "checks": [
+    {
+      "check": "sync",
+      "status": "ok",
+      "summary": "pulled main at eeb68fe"
+    },
+    {
+      "check": "outdated",
+      "status": "issues",
+      "summary": "6 outdated packages"
+    },
+    {
+      "check": "audit",
+      "status": "issues",
+      "summary": "15 vulnerable packages"
+    },
+    {
+      "check": "tests",
+      "status": "ok",
+      "summary": "npm test passed"
+    },
+    {
+      "check": "links",
+      "status": "ok",
+      "summary": "no public links in the README"
+    },
+    {
+      "check": "docs_drift",
+      "status": "ok",
+      "summary": "3 scripts and 0 env vars compared, 0 mismatches"
+    }
+  ],
+  "findings": [
+    {
+      "id": "audit:@atlaskit/adf-schema",
+      "title": "@atlaskit/adf-schema has a known high vulnerability",
+      "severity": "high",
+      "reason": "High vulnerability via dependency chain on vulnerable prose-mirror packages.",
+      "data": {
+        "package": "@atlaskit/adf-schema",
+        "direct": false,
+        "range": ">=26.4.1",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:@atlaskit/adf-schema-generator",
+      "title": "@atlaskit/adf-schema-generator has a known high vulnerability",
+      "severity": "high",
+      "reason": "High vulnerability via dependency chain on vulnerable prose-mirror packages.",
+      "data": {
+        "package": "@atlaskit/adf-schema-generator",
+        "direct": false,
+        "range": ">=1.7.5",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:@atlaskit/adf-utils",
+      "title": "@atlaskit/adf-utils has a known high vulnerability",
+      "severity": "high",
+      "reason": "High vulnerability via dependency chain on vulnerable prose-mirror packages.",
+      "data": {
+        "package": "@atlaskit/adf-utils",
+        "direct": false,
+        "range": ">=19.0.1",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": null
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:@atlaskit/editor-prosemirror",
+      "title": "@atlaskit/editor-prosemirror has a known high vulnerability",
+      "severity": "high",
+      "reason": "High severity XSS vulnerability in prosemirror-view paste handling.",
+      "data": {
+        "package": "@atlaskit/editor-prosemirror",
+        "direct": false,
+        "range": "*",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:@atlaskit/forge-react-types",
+      "title": "@atlaskit/forge-react-types has a known high vulnerability",
+      "severity": "high",
+      "reason": "High vulnerability via dependency chain on vulnerable adf-schema packages.",
+      "data": {
+        "package": "@atlaskit/forge-react-types",
+        "direct": false,
+        "range": ">=2.8.0",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/react",
+          "version": "10.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:@forge/bridge",
+      "title": "@forge/bridge has a known high vulnerability",
+      "severity": "high",
+      "reason": "High vulnerability due to dependencies on vulnerable adf-schema and manifest packages.",
+      "data": {
+        "package": "@forge/bridge",
+        "direct": true,
+        "range": "5.5.0-experimental-6de6b19 - 5.5.0-next.1 || >=5.6.0-next.0",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:@forge/react",
+      "title": "@forge/react has a known high vulnerability",
+      "severity": "high",
+      "reason": "High vulnerability through transitively required vulnerable forge and adf packages.",
+      "data": {
+        "package": "@forge/react",
+        "direct": true,
+        "range": ">=10.9.0-next.0",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/react",
+          "version": "10.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:prosemirror-view",
+      "title": "prosemirror-view has a known high vulnerability",
+      "severity": "high",
+      "reason": "High severity XSS vulnerability in paste handling.",
+      "data": {
+        "package": "prosemirror-view",
+        "direct": false,
+        "range": "<1.42.3",
+        "advisory": "https://github.com/advisories/GHSA-c8x8-7fp4-3x9w",
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:@types/react",
+      "title": "@types/react 18.3.32 can go to 19.3.4",
+      "severity": "medium",
+      "reason": "A major package update is available.",
+      "data": {
+        "package": "@types/react",
+        "current": "18.3.32",
+        "wanted": "18.3.33",
+        "latest": "19.3.4",
+        "update": "major"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:react",
+      "title": "react 18.3.1 can go to 19.3.1",
+      "severity": "medium",
+      "reason": "A major package update is available.",
+      "data": {
+        "package": "react",
+        "current": "18.3.1",
+        "wanted": "18.3.1",
+        "latest": "19.3.1",
+        "update": "major"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:typescript",
+      "title": "typescript 5.9.3 can go to 7.1.2",
+      "severity": "medium",
+      "reason": "A major package update is available.",
+      "data": {
+        "package": "typescript",
+        "current": "5.9.3",
+        "wanted": "5.9.3",
+        "latest": "7.1.2",
+        "update": "major"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:@forge/manifest",
+      "title": "@forge/manifest has a known moderate vulnerability",
+      "severity": "medium",
+      "reason": "Moderate vulnerability in cheerio dependency.",
+      "data": {
+        "package": "@forge/manifest",
+        "direct": false,
+        "range": "7.5.4-next.0 - 7.6.0-next.6 || 10.0.1-next.0 - 13.11.0-next.7",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:cheerio",
+      "title": "cheerio has a known moderate vulnerability",
+      "severity": "medium",
+      "reason": "Moderate vulnerability via cheerio-select dependency.",
+      "data": {
+        "package": "cheerio",
+        "direct": false,
+        "range": ">=1.0.0-rc.1",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:cheerio-select",
+      "title": "cheerio-select has a known moderate vulnerability",
+      "severity": "medium",
+      "reason": "Moderate vulnerability via css-select dependency.",
+      "data": {
+        "package": "cheerio-select",
+        "direct": false,
+        "range": ">=1.0.0",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:css-select",
+      "title": "css-select has a known moderate vulnerability",
+      "severity": "medium",
+      "reason": "Moderate vulnerability via css-what dependency.",
+      "data": {
+        "package": "css-select",
+        "direct": false,
+        "range": "2.1.0 - 6.0.0",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:css-what",
+      "title": "css-what has a known moderate vulnerability",
+      "severity": "medium",
+      "reason": "CSS injection vulnerability in selector parsing.",
+      "data": {
+        "package": "css-what",
+        "direct": false,
+        "range": "2.0.0 - 8.0.0",
+        "advisory": "https://github.com/advisories/GHSA-4x64-245j-54h4",
+        "fixAvailable": true,
+        "fix": {
+          "package": "@forge/bridge",
+          "version": "5.8.0",
+          "major": true
+        }
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:glob",
+      "title": "glob has a known moderate vulnerability",
+      "severity": "medium",
+      "reason": "Missing limit on ignore patterns.",
+      "data": {
+        "package": "glob",
+        "direct": false,
+        "range": "<=14.0.5",
+        "advisory": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+        "fixAvailable": true,
+        "fix": null
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:minimatch",
+      "title": "minimatch has a known moderate vulnerability",
+      "severity": "medium",
+      "reason": "Potential denial of service via globparts amplification.",
+      "data": {
+        "package": "minimatch",
+        "direct": false,
+        "range": "7.0.0 - 11.0.7",
+        "advisory": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "fixAvailable": true,
+        "fix": null
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:@forge/api",
+      "title": "@forge/api 8.5.1 can go to 8.6.1",
+      "severity": "low",
+      "reason": "A minor package update is available.",
+      "data": {
+        "package": "@forge/api",
+        "current": "8.5.1",
+        "wanted": "8.6.1",
+        "latest": "8.6.1",
+        "update": "minor"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:@forge/bridge",
+      "title": "@forge/bridge 7.4.0 can go to 7.5.1",
+      "severity": "low",
+      "reason": "A minor package update is available.",
+      "data": {
+        "package": "@forge/bridge",
+        "current": "7.4.0",
+        "wanted": "7.5.1",
+        "latest": "7.5.1",
+        "update": "minor"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:@forge/react",
+      "title": "@forge/react 12.6.0 can go to 12.6.2",
+      "severity": "low",
+      "reason": "A patch package update is available.",
+      "data": {
+        "package": "@forge/react",
+        "current": "12.6.0",
+        "wanted": "12.6.2",
+        "latest": "12.6.2",
+        "update": "patch"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning report, 2026-12-21</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --ink: #1f2430; --dim: #666c7a; --line: #dddcd5; --card: #fff;
+  --good: #1d7a4c; --warn: #9a6200; --bad: #b3261e; --link: #2456a6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14171f; --ink: #e6e7ea; --dim: #9aa1b0; --line: #2d3240; --card: #1b1f2a;
+  --good: #63c896; --warn: #e2ad55; --bad: #f28b82; --link: #8ab4f8; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 880px; padding: 32px 20px; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, sans-serif; }
+h1 { font-size: 26px; margin: 0; } h2 { font-size: 18px; margin: 32px 0 8px; } h3 { font-size: 16px; margin: 20px 0 4px; }
+p { margin: 4px 0 8px; } small, footer, .sub, .apply { color: var(--dim); font-weight: 400; } a { color: var(--link); }
+.tldr { margin: 18px 0; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.tldr p { margin: 3px 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--dim); font-weight: 500; }
+th, td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+td:first-child { white-space: nowrap; font-weight: 600; }
+.good td:first-child { color: var(--good); } .warn td:first-child { color: var(--warn); } .bad td:first-child { color: var(--bad); }
+code { font-size: 13px; overflow-wrap: anywhere; } ul { margin: 4px 0; padding-left: 20px; } footer { margin-top: 28px; font-size: 13px; }
+@media print { body { padding: 0; font-size: 12px; } table { font-size: 11px; } h2 { margin-top: 16px; } .repo { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Morning report</h1>
+<p class="sub">2026-12-21</p>
+<div class="tldr">
+<p><strong>Checked:</strong> 2 repos, 7 of 10 checks ran. Tests pass in: attest.</p>
+<p><strong>Fixed:</strong> 4 changes, each kept only after npm test passed; nothing was pushed. Together they clear 7 vulnerable packages.</p>
+<p><strong>Needs you:</strong> 2 items, first: 8 vulnerable packages in attest. 1 thing went wrong or was missed, listed below.</p>
+</div>
+<h2>What was checked</h2>
+<section class="repo">
+<h3>apptrack <small>pulled main at 44ef1f8</small></h3>
+<p>No problems in what could be checked, but 3 checks did not run.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Fixed</th><th scope="col">Needs you</th></tr></thead><tbody>
+<tr class="warn"><td>Tests</td><td>Not checked: no package.json</td><td>–</td><td>–</td></tr>
+<tr class="warn"><td>Vulnerabilities</td><td>Not checked: no package.json</td><td>–</td><td>–</td></tr>
+<tr class="warn"><td>Dependencies</td><td>Not checked: no package.json</td><td>–</td><td>–</td></tr>
+<tr class="good"><td>README links</td><td>no public links in the README</td><td>–</td><td>–</td></tr>
+<tr class="good"><td>README vs code</td><td>0 scripts and 0 env vars compared, 0 mismatches</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+
+
+</section>
+<section class="repo">
+<h3>attest <small>pulled main at eeb68fe</small></h3>
+<p>@atlaskit/adf-schema has high vulnerabilities. Address vulnerable packages first.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Fixed</th><th scope="col">Needs you</th></tr></thead><tbody>
+<tr class="good"><td>Tests</td><td>npm test passed</td><td>–</td><td>–</td></tr>
+<tr class="bad"><td>Vulnerabilities</td><td>15 vulnerable packages</td><td>7</td><td>8</td></tr>
+<tr class="warn"><td>Dependencies</td><td>6 outdated packages</td><td>4</td><td>2</td></tr>
+<tr class="good"><td>README links</td><td>no public links in the README</td><td>–</td><td>–</td></tr>
+<tr class="good"><td>README vs code</td><td>3 scripts and 0 env vars compared, 0 mismatches</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+<p class="apply">Apply the fixes, in your clone: <code>git am &lt;night-watch&gt;/runs/2026-12-21/patches/attest/*.patch</code></p>
+
+</section>
+<h2>Fixed and verified</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Repo</th><th scope="col">Change</th><th scope="col">Patch</th></tr></thead><tbody>
+<tr class="good"><td>attest</td><td>@types/react 18.3.32 → 18.3.33</td><td><a href="patches/attest/01-outdated-types-react.patch">01-outdated-types-react.patch</a></td></tr>
+<tr class="good"><td>attest</td><td>@forge/api 8.5.1 → 8.6.1</td><td><a href="patches/attest/02-outdated-forge-api.patch">02-outdated-forge-api.patch</a></td></tr>
+<tr class="good"><td>attest</td><td>@forge/bridge 7.4.0 → 7.5.1</td><td><a href="patches/attest/03-outdated-forge-bridge.patch">03-outdated-forge-bridge.patch</a></td></tr>
+<tr class="good"><td>attest</td><td>@forge/react 12.6.0 → 12.6.2</td><td><a href="patches/attest/04-outdated-forge-react.patch">04-outdated-forge-react.patch</a></td></tr>
+</tbody></table></div>
+<p class="sub">Each change was made on a throwaway branch and kept only after npm test passed. Tests do not prove that README wording is right.</p>
+<h2>Needs a human</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Severity</th><th scope="col">Repo</th><th scope="col">What</th><th scope="col">Why it is yours</th></tr></thead><tbody>
+<tr class="bad"><td>high</td><td>attest</td><td>8 vulnerable packages: @atlaskit/adf-schema, @atlaskit/adf-schema-generator, @atlaskit/adf-utils, @atlaskit/editor-prosemirror and 4 more</td><td>1 may go away with npm audit fix, which Night Watch does not run; 7 need a breaking update.</td></tr>
+<tr class="warn"><td>medium</td><td>attest</td><td>2 bigger updates: react, typescript</td><td>Major or 0.x updates can break things; read the changelogs first.</td></tr>
+</tbody></table></div>
+<h2>What went wrong in the night</h2>
+<ul>
+<li>apptrack: blind spot, not checked: Dependencies, Vulnerabilities, Tests (no package.json in the repo&#39;s top folder; Night Watch does not look in subfolders yet).</li>
+</ul>
+<footer>Night Watch, 21:07 to 21:12, 32 model calls. <a href="log.jsonl">Full log</a></footer>
+</body>
+</html>

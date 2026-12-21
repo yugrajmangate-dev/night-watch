@@ -8,7 +8,7 @@ import { childEnv, runCommand } from "../src/tools/exec.ts";
 import type { CommandResult, RunCommand } from "../src/tools/exec.ts";
 import { repoDir, syncRepo } from "../src/tools/git.ts";
 import { checkAudit, checkOutdated, checkTests, updateType } from "../src/tools/npm.ts";
-import { checkDocsDrift, checkLinks, extractLinks } from "../src/tools/readme.ts";
+import { checkDocsDrift, checkLinks, extractLinks, readmeEnvVars } from "../src/tools/readme.ts";
 
 const FIXTURES = join(import.meta.dirname, "fixtures");
 const SAMPLE = join(FIXTURES, "sample-repo");
@@ -197,6 +197,40 @@ test("checkDocsDrift compares README scripts and env vars with the repo", () => 
     "docs_drift:env_missing:SAMPLE_TOKEN",
     "docs_drift:env_undocumented:SAMPLE_UNUSED",
   ]);
+});
+
+test("file names in the README are not env vars", () => {
+  const readme = [
+    "Listed under known issues in `docs/PROJECT_STATUS.md`. See [status](docs/PROJECT_STATUS.md) and `VIDEO_SCRIPT.md`.",
+    "Set it up as `docs/SETUP_GUIDE.md` says; the environment is in `config/PROD_ENV`.",
+    "The parser stops at `MAX_DEPTH`.",
+    "```sh",
+    "cat docs/PROJECT_STATUS.md ./BUILD_NOTES",
+    "open docs/?q=A_B docs/OLD_NAME=1",
+    "```",
+    "| File | Purpose |",
+    "|---|---|",
+    "| `RELEASE_NOTES` | changes |",
+  ].join("\n");
+  assert.deepEqual(readmeEnvVars(readme), []);
+});
+
+test("env vars are found where the README uses them as such", () => {
+  const readme = [
+    "```sh",
+    "API_TOKEN=x npm start",
+    "export DB_URL=y",
+    'curl "$BASE_URL/x" ${AUTH_HEADER}',
+    "```",
+    "Read with `process.env.LOG_LEVEL` or `process.env[\"LOG_FILE\"]`. Set `SECRET_KEY` first.",
+    "",
+    "| Variable | Meaning |",
+    "|---|---|",
+    "| `CACHE_DIR` | where |",
+    "| MAX_JOBS | how many |",
+  ].join("\n");
+  const names = ["API_TOKEN", "AUTH_HEADER", "BASE_URL", "CACHE_DIR", "DB_URL", "LOG_FILE", "LOG_LEVEL", "MAX_JOBS", "SECRET_KEY"];
+  assert.deepEqual(readmeEnvVars(readme).sort(), names);
 });
 
 test("checkDocsDrift works without .env.example, package.json or README", () => {

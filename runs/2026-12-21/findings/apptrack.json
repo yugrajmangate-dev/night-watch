@@ -1,0 +1,46 @@
+{
+  "repo": "apptrack",
+  "model": "google:gemini-3.5-flash-lite",
+  "agentError": null,
+  "calledByAgent": [
+    "sync",
+    "outdated",
+    "audit",
+    "tests",
+    "links",
+    "docs_drift"
+  ],
+  "checks": [
+    {
+      "check": "sync",
+      "status": "ok",
+      "summary": "pulled main at 44ef1f8"
+    },
+    {
+      "check": "outdated",
+      "status": "skipped",
+      "summary": "no package.json"
+    },
+    {
+      "check": "audit",
+      "status": "skipped",
+      "summary": "no package.json"
+    },
+    {
+      "check": "tests",
+      "status": "skipped",
+      "summary": "no package.json"
+    },
+    {
+      "check": "links",
+      "status": "ok",
+      "summary": "no public links in the README"
+    },
+    {
+      "check": "docs_drift",
+      "status": "ok",
+      "summary": "0 scripts and 0 env vars compared, 0 mismatches"
+    }
+  ],
+  "findings": []
+}

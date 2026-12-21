@@ -1,0 +1,56 @@
+From 34d4b8d8f8fc4a96a4b56521879f17a2847f25f3 Mon Sep 17 00:00:00 2001
+From: Night Watch <night-watch@localhost>
+Date: Mon, 21 Dec 2026 21:12:32 +0530
+Subject: [PATCH] =?UTF-8?q?Bump=20@types/react=2018.3.32=20=E2=86=92=2018.?=
+ =?UTF-8?q?3.33?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/package-lock.json b/package-lock.json
+index 3baa89d..a5e4cfd 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -16,7 +16,7 @@
+         "react": "^18.3.1"
+       },
+       "devDependencies": {
+-        "@types/react": "^18.3.32",
++        "@types/react": "^18.3.33",
+         "typescript": "^5.9.3"
+       }
+     },
+@@ -4545,9 +4545,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@types/react": {
+-      "version": "18.3.32",
+-      "resolved": "https://registry.npmjs.org/@types/react/-/react-18.3.32.tgz",
+-      "integrity": "sha512-hKTeN+STHjfr2eS1uLImPsGpmIQD5SD8DUTQ+14zSne5CTwRpYh25ggOKG/pFIs2r0JmNYrSv4ZqIL07ipSvOA==",
++      "version": "18.3.33",
++      "resolved": "https://registry.npmjs.org/@types/react/-/react-18.3.33.tgz",
++      "integrity": "sha512-+Ytb0uX6HEePdv//VP1wwFa2HmJQRJ3avEI6afVUcnpgBDPw25+7nFJMov3sVDqBigSPz+RaPRNrAqYKeAFXDw==",
+       "license": "MIT",
+       "dependencies": {
+         "@types/prop-types": "*",
+diff --git a/package.json b/package.json
+index 90a60c5..1d95a3d 100644
+--- a/package.json
++++ b/package.json
+@@ -19,7 +19,7 @@
+     "react": "^18.3.1"
+   },
+   "devDependencies": {
+-    "@types/react": "^18.3.32",
++    "@types/react": "^18.3.33",
+     "typescript": "^5.9.3"
+   }
+ }
+-- 
+2.50.1 (Apple Git-155)
+

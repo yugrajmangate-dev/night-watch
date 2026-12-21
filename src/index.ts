@@ -1,7 +1,9 @@
 import { join } from "node:path";
 import { loadEnv, loadWatchConfig } from "./config.ts";
+import { pushAllowed } from "./fixer.ts";
 import { RunLogger, localDate, runDir, startHeartbeat } from "./logger.ts";
 import { loadOmega } from "./omega.ts";
+import { writeMorningReport } from "./reporter.ts";
 import { runPass } from "./runner.ts";
 import { nightHandlers } from "./stages.ts";
 import { StepStore } from "./step-store.ts";
@@ -14,6 +16,8 @@ async function main(): Promise<void> {
   const logger = new RunLogger(join(outDir, "log.jsonl"));
   const store = new StepStore(join("state", date, "durable-runs.json"));
 
+  const report = { date, repos: config.repos.map((r) => r.name), store, outDir, allowPush: pushAllowed() };
+
   const resumed = (await store.list()).filter((s) => s.status === "done").length;
   logger.log({ event: "start", pid: process.pid, date, repos: config.repos.length, resumedDoneSteps: resumed });
 
@@ -23,7 +27,7 @@ async function main(): Promise<void> {
     logger.log({ event: "omega_loaded", exports: await loadOmega() });
     const summary = await runPass({
       repos: config.repos,
-      handlers: nightHandlers({ logger, outDir, budgetFile: join("state", date, "model-calls.json") }),
+      handlers: nightHandlers({ logger, outDir, budgetFile: join("state", date, "model-calls.json"), report }),
       store,
       logger,
       onStep: (repo, stage) => {
@@ -32,6 +36,7 @@ async function main(): Promise<void> {
     });
     current = null;
     logger.log({ event: "pass_finish", ...summary });
+    console.log(await writeMorningReport(report, true));
     if (summary.failed > 0) process.exitCode = 1;
   } finally {
     stopHeartbeat();

@@ -1,0 +1,87 @@
+{"ts":"2026-12-21T15:37:26.866Z","event":"start","pid":11396,"date":"2026-12-21","repos":2,"resumedDoneSteps":0}
+{"ts":"2026-12-21T15:37:26.902Z","event":"omega_loaded","exports":{"omega-core":6716,"omega-sdk":34,"omega-memory":1469}}
+{"ts":"2026-12-21T15:37:26.910Z","event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-21T15:37:32.857Z","event":"scout_report","repo":"apptrack","findings":0,"agentError":null,"modelCallsTonight":6,"modelCallLimit":200}
+{"ts":"2026-12-21T15:37:32.858Z","event":"step_finish","repo":"apptrack","stage":"scout","durationMs":5948}
+{"ts":"2026-12-21T15:37:32.870Z","event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-21T15:37:32.871Z","event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":6}
+{"ts":"2026-12-21T15:37:32.871Z","event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":1}
+{"ts":"2026-12-21T15:37:32.878Z","event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-21T15:37:33.818Z","event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":7}
+{"ts":"2026-12-21T15:37:33.827Z","event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":949}
+{"ts":"2026-12-21T15:37:33.837Z","event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-21T15:38:20.403Z","event":"scout_report","repo":"attest","findings":21,"agentError":null,"modelCallsTonight":10,"modelCallLimit":200}
+{"ts":"2026-12-21T15:38:20.404Z","event":"step_finish","repo":"attest","stage":"scout","durationMs":46567}
+{"ts":"2026-12-21T15:38:20.422Z","event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-21T15:38:26.868Z","event":"heartbeat","pid":11396,"currentStep":"attest:fixer"}
+{"ts":"2026-12-21T15:38:37.153Z","event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-21T15:38:45.380Z","event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-21T15:38:48.661Z","event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-21T15:38:51.908Z","event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-21T15:38:53.894Z","event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":12}
+{"ts":"2026-12-21T15:38:53.894Z","event":"step_finish","repo":"attest","stage":"fixer","durationMs":33471}
+{"ts":"2026-12-21T15:38:53.899Z","event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-21T15:38:54.910Z","event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":13}
+{"ts":"2026-12-21T15:38:54.916Z","event":"step_finish","repo":"attest","stage":"reporter","durationMs":1017}
+{"ts":"2026-12-21T15:38:54.922Z","event":"pass_finish","done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-21T15:39:38.776Z","event":"start","pid":15598,"date":"2026-12-21","repos":2,"resumedDoneSteps":0}
+{"ts":"2026-12-21T15:39:38.814Z","event":"omega_loaded","exports":{"omega-core":6716,"omega-sdk":34,"omega-memory":1469}}
+{"ts":"2026-12-21T15:39:38.823Z","event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-21T15:40:04.162Z","event":"scout_report","repo":"apptrack","findings":0,"agentError":null,"modelCallsTonight":16,"modelCallLimit":200}
+{"ts":"2026-12-21T15:40:04.162Z","event":"step_finish","repo":"apptrack","stage":"scout","durationMs":25339}
+{"ts":"2026-12-21T15:40:04.179Z","event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-21T15:40:04.180Z","event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":16}
+{"ts":"2026-12-21T15:40:04.180Z","event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":1}
+{"ts":"2026-12-21T15:40:04.190Z","event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-21T15:40:05.290Z","event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":17}
+{"ts":"2026-12-21T15:40:05.305Z","event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":1115}
+{"ts":"2026-12-21T15:40:05.318Z","event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-21T15:40:29.636Z","event":"scout_report","repo":"attest","findings":21,"agentError":null,"modelCallsTonight":20,"modelCallLimit":200}
+{"ts":"2026-12-21T15:40:29.637Z","event":"step_finish","repo":"attest","stage":"scout","durationMs":24319}
+{"ts":"2026-12-21T15:40:29.651Z","event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-21T15:40:38.778Z","event":"heartbeat","pid":15598,"currentStep":"attest:fixer"}
+{"ts":"2026-12-21T15:40:46.267Z","event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-21T15:40:47.069Z","event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-21T15:40:48.028Z","event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-21T15:40:48.728Z","event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-21T15:40:49.945Z","event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":22}
+{"ts":"2026-12-21T15:40:49.945Z","event":"step_finish","repo":"attest","stage":"fixer","durationMs":20294}
+{"ts":"2026-12-21T15:40:49.950Z","event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-21T15:40:51.760Z","event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":23}
+{"ts":"2026-12-21T15:40:51.766Z","event":"step_finish","repo":"attest","stage":"reporter","durationMs":1816}
+{"ts":"2026-12-21T15:40:51.772Z","event":"pass_finish","done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-21T15:41:09.097Z","event":"start","pid":19625,"date":"2026-12-21","repos":2,"resumedDoneSteps":0}
+{"ts":"2026-12-21T15:41:09.134Z","event":"omega_loaded","exports":{"omega-core":6716,"omega-sdk":34,"omega-memory":1469}}
+{"ts":"2026-12-21T15:41:09.143Z","event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-21T15:41:12.767Z","event":"scout_report","repo":"apptrack","findings":0,"agentError":null,"modelCallsTonight":26,"modelCallLimit":200}
+{"ts":"2026-12-21T15:41:12.767Z","event":"step_finish","repo":"apptrack","stage":"scout","durationMs":3624}
+{"ts":"2026-12-21T15:41:12.780Z","event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-21T15:41:12.781Z","event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":26}
+{"ts":"2026-12-21T15:41:12.782Z","event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":1}
+{"ts":"2026-12-21T15:41:12.791Z","event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-21T15:41:12.791Z","event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":26}
+{"ts":"2026-12-21T15:41:12.799Z","event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":8}
+{"ts":"2026-12-21T15:41:12.807Z","event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-21T15:42:09.099Z","event":"heartbeat","pid":19625,"currentStep":"attest:scout"}
+{"ts":"2026-12-21T15:42:15.520Z","event":"scout_report","repo":"attest","findings":21,"agentError":null,"modelCallsTonight":29,"modelCallLimit":200}
+{"ts":"2026-12-21T15:42:15.521Z","event":"step_finish","repo":"attest","stage":"scout","durationMs":62714}
+{"ts":"2026-12-21T15:42:15.535Z","event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-21T15:42:32.146Z","event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-21T15:42:32.938Z","event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-21T15:42:33.905Z","event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-21T15:42:34.599Z","event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-21T15:42:37.015Z","event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":31}
+{"ts":"2026-12-21T15:42:37.015Z","event":"step_finish","repo":"attest","stage":"fixer","durationMs":21480}
+{"ts":"2026-12-21T15:42:37.019Z","event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-21T15:42:37.900Z","event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":32}
+{"ts":"2026-12-21T15:42:37.904Z","event":"step_finish","repo":"attest","stage":"reporter","durationMs":885}
+{"ts":"2026-12-21T15:42:37.908Z","event":"pass_finish","done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-21T15:42:39.095Z","event":"start","pid":20887,"date":"2026-12-21","repos":2,"resumedDoneSteps":6}
+{"ts":"2026-12-21T15:42:39.153Z","event":"omega_loaded","exports":{"omega-core":6716,"omega-sdk":34,"omega-memory":1469}}
+{"ts":"2026-12-21T15:42:39.158Z","event":"step_skip","repo":"apptrack","stage":"scout","reason":"already done"}
+{"ts":"2026-12-21T15:42:39.159Z","event":"step_skip","repo":"apptrack","stage":"fixer","reason":"already done"}
+{"ts":"2026-12-21T15:42:39.159Z","event":"step_skip","repo":"apptrack","stage":"reporter","reason":"already done"}
+{"ts":"2026-12-21T15:42:39.159Z","event":"step_skip","repo":"attest","stage":"scout","reason":"already done"}
+{"ts":"2026-12-21T15:42:39.159Z","event":"step_skip","repo":"attest","stage":"fixer","reason":"already done"}
+{"ts":"2026-12-21T15:42:39.160Z","event":"step_skip","repo":"attest","stage":"reporter","reason":"already done"}
+{"ts":"2026-12-21T15:42:39.160Z","event":"pass_finish","done":0,"skipped":6,"failed":0}
