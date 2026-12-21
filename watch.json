@@ -1,0 +1,6 @@
+{
+  "repos": [
+    { "name": "apptrack", "url": "https://github.com/yugrajmangate-dev/apptrack.git", "branch": "main" },
+    { "name": "attest", "url": "https://github.com/yugrajmangate-dev/attest.git", "branch": "main" }
+  ]
+}

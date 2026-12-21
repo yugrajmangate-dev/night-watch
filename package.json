@@ -1,14 +1,18 @@
 {
   "name": "night-watch",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Night Watch: a crash-safe overnight agent crew that checks your repos and writes a morning report",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/index.ts",
+    "test": "node --test test/*.test.ts"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@future-agi/omega-core": "^1.9.0",
