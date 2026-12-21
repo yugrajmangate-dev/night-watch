@@ -1,0 +1,14 @@
+{
+  "left-pad": {
+    "current": "1.3.0",
+    "wanted": "1.3.1",
+    "latest": "1.3.1",
+    "dependent": "sample",
+    "location": "node_modules/left-pad"
+  },
+  "express": [
+    { "current": "4.18.0", "wanted": "4.21.0", "latest": "5.1.0", "dependent": "sample" },
+    { "current": "4.17.0", "wanted": "4.21.0", "latest": "5.1.0", "dependent": "sample-web" }
+  ],
+  "missing-dep": { "wanted": "2.0.0", "latest": "2.0.0", "dependent": "sample" }
+}

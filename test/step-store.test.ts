@@ -1,83 +1,93 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { StepStore, stepKey } from "../src/step-store.ts";
+import { dirname, join } from "node:path";
+import { StepStore, stepKey, stepOf } from "../src/step-store.ts";
+import { StepWorker } from "../src/step-worker.ts";
+import type { Json, StepId } from "../src/types.ts";
 
 function tmpFile(): string {
-  return join(mkdtempSync(join(tmpdir(), "nw-store-")), "state", "steps.json");
+  return join(mkdtempSync(join(tmpdir(), "nw-store-")), "state", "durable-runs.json");
 }
 
-test("stepKey combines repo and stage", () => {
+function worker(path: string, execute: (step: StepId) => Promise<Json>): StepWorker {
+  return new StepWorker({ store: new StepStore(path), execute, staleAfterMs: 300 });
+}
+
+const scout = { repo: "a", stage: "scout" };
+
+test("stepKey combines repo and stage, and stepOf reads a step from run metadata", () => {
   assert.equal(stepKey({ repo: "apptrack", stage: "scout" }), "apptrack:scout");
+  assert.deepEqual(stepOf({ ...scout, other: 1 }), scout);
+  assert.equal(stepOf({ repo: "a" }), undefined);
+  assert.equal(stepOf(undefined), undefined);
 });
 
-test("new store is empty", () => {
+test("new store is empty", async () => {
   const store = new StepStore(tmpFile());
-  assert.deepEqual(store.list(), []);
-  assert.equal(store.isDone({ repo: "a", stage: "scout" }), false);
+  assert.deepEqual(await store.list(), []);
+  assert.equal(await store.isDone(scout), false);
 });
 
-test("markStarted then markDone persists to disk and survives reload", () => {
+test("a step is running on disk while it works, then done with its result after a reload", async () => {
   const path = tmpFile();
-  const store = new StepStore(path);
-  const step = { repo: "a", stage: "scout" };
-  assert.equal(store.markStarted(step), 1);
-  assert.equal(store.get(step)?.status, "running");
-  store.markDone(step, { findings: 2 });
+  let during: string | undefined;
+  await worker(path, async () => {
+    during = (await new StepStore(path).get(scout))?.status;
+    return { findings: 2 };
+  }).run(scout);
+  assert.equal(during, "running");
 
-  const reloaded = new StepStore(path);
-  assert.equal(reloaded.isDone(step), true);
-  assert.deepEqual(reloaded.get(step)?.result, { findings: 2 });
-  assert.ok(reloaded.get(step)?.finishedAt);
+  const record = await new StepStore(path).get(scout);
+  assert.equal(record?.status, "done");
+  assert.equal(record?.attempts, 1);
+  assert.deepEqual(record?.result, { findings: 2 });
+  assert.ok(record?.finishedAt);
 });
 
-test("a step recorded as running is not done after reload", () => {
+test("a failed step keeps its error, and a retry counts a second attempt and clears it", async () => {
   const path = tmpFile();
-  new StepStore(path).markStarted({ repo: "a", stage: "scout" });
-  const reloaded = new StepStore(path);
-  assert.equal(reloaded.isDone({ repo: "a", stage: "scout" }), false);
-  assert.equal(reloaded.get({ repo: "a", stage: "scout" })?.status, "running");
+  const failed = await worker(path, async () => {
+    throw new Error("boom");
+  }).run(scout);
+  assert.equal(failed.status, "failed");
+  assert.equal(failed.error, "boom");
+
+  const retried = await worker(path, async () => null).run(scout);
+  assert.equal(retried.status, "done");
+  assert.equal(retried.attempts, 2);
+  assert.equal(retried.error, undefined);
+  assert.equal(retried.result, null);
 });
 
-test("markFailed records the error and a retry increments attempts", () => {
-  const store = new StepStore(tmpFile());
-  const step = { repo: "a", stage: "fixer" };
-  store.markStarted(step);
-  store.markFailed(step, "boom");
-  assert.equal(store.get(step)?.status, "failed");
-  assert.equal(store.get(step)?.error, "boom");
-  assert.equal(store.markStarted(step), 2);
-  store.markDone(step, null);
-  assert.equal(store.get(step)?.error, undefined);
-});
-
-test("markDone for a step never started throws", () => {
-  const store = new StepStore(tmpFile());
-  assert.throws(() => store.markDone({ repo: "a", stage: "x" }, null), /never started/);
-});
-
-test("saves leave no temp files behind", () => {
+test("a live worker's step is not taken over, even when it outlasts the stale limit", async () => {
   const path = tmpFile();
-  const store = new StepStore(path);
-  store.markStarted({ repo: "a", stage: "scout" });
-  store.markDone({ repo: "a", stage: "scout" }, 1);
-  const files = readdirSync(join(path, ".."));
-  assert.deepEqual(files, ["steps.json"]);
-  assert.equal(JSON.parse(readFileSync(path, "utf8")).version, 1);
+  let calls = 0;
+  const execute = async () => {
+    calls++;
+    await new Promise((r) => setTimeout(r, 900));
+    return calls;
+  };
+  const first = worker(path, execute).run(scout);
+  await new Promise((r) => setTimeout(r, 100));
+  const second = worker(path, execute).run(scout);
+  assert.deepEqual([(await first).result, (await second).result], [1, 1]);
+  assert.equal(calls, 1);
 });
 
-test("an unsupported file format is rejected", () => {
+test("finished writes leave no temp files or locks behind", async () => {
   const path = tmpFile();
-  new StepStore(path).markStarted({ repo: "a", stage: "s" });
-  writeFileSync(path, JSON.stringify({ version: 2, steps: {} }));
-  assert.throws(() => new StepStore(path), /unsupported format/);
+  await worker(path, async () => 1).run(scout);
+  const left = readdirSync(dirname(path)).filter((f) => /\.(tmp|lock|dead)/.test(f));
+  assert.deepEqual(left, []);
 });
 
-test("a corrupt file is rejected instead of silently reset", () => {
-  const path = tmpFile();
-  new StepStore(path).markStarted({ repo: "a", stage: "s" });
-  writeFileSync(path, "{not json");
-  assert.throws(() => new StepStore(path));
+test("a corrupt or replaced file is rejected instead of silently reset", async () => {
+  for (const text of ["{not json", "[]"]) {
+    const path = tmpFile();
+    await worker(path, async () => 1).run(scout);
+    writeFileSync(path, text);
+    await assert.rejects(new StepStore(path).list());
+  }
 });

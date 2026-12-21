@@ -21,4 +21,5 @@ await runPass({
   handlers: { scout: handler("scout"), fixer: handler("fixer"), reporter: handler("reporter") },
   store: new StepStore(join(dir, "steps.json")),
   logger: new RunLogger(join(dir, "log.jsonl")),
+  staleAfterMs: 300,
 });

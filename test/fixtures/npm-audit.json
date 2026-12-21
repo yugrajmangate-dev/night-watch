@@ -1,0 +1,24 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "left-pad": {
+      "name": "left-pad",
+      "severity": "high",
+      "isDirect": true,
+      "via": [{ "title": "Prototype pollution in left-pad", "url": "https://github.com/advisories/GHSA-test", "severity": "high" }],
+      "effects": ["padder"],
+      "range": "<1.3.1",
+      "fixAvailable": { "name": "left-pad", "version": "1.3.1", "isSemVerMajor": false }
+    },
+    "padder": {
+      "name": "padder",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": ["left-pad"],
+      "effects": [],
+      "range": "*",
+      "fixAvailable": true
+    }
+  },
+  "metadata": { "vulnerabilities": { "moderate": 1, "high": 1, "total": 2 } }
+}

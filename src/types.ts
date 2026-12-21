@@ -19,7 +19,7 @@ export interface StepId {
   stage: string;
 }
 
-export type StepStatus = "running" | "done" | "failed";
+export type StepStatus = "queued" | "running" | "done" | "failed";
 
 export interface StepRecord extends StepId {
   status: StepStatus;

@@ -75,14 +75,14 @@ test("a failed step is logged, blocks later stages of that repo only, and is ret
   const errors = t.events().filter((e) => e.event === "step_error");
   assert.equal(errors.length, 1);
   assert.equal(errors[0]?.error, "tests broke");
-  assert.equal(t.store().get({ repo: "one", stage: "reporter" }), undefined);
+  assert.equal(await t.store().get({ repo: "one", stage: "reporter" }), undefined);
 
   failOnce = false;
   calls.length = 0;
   const second = await runPass({ repos, handlers, store: t.store(), logger: t.logger() });
   assert.deepEqual(calls, ["one:fixer", "one:reporter"]);
   assert.equal(second.failed, 0);
-  assert.equal(t.store().get({ repo: "one", stage: "fixer" })?.attempts, 2);
+  assert.equal((await t.store().get({ repo: "one", stage: "fixer" }))?.attempts, 2);
 });
 
 test("later stages receive the results of earlier stages", async () => {
@@ -117,7 +117,7 @@ test("a stage with no handler is skipped and logged", async () => {
   assert.equal(t.events()[0]?.reason, "no handler");
 });
 
-test("pull-the-plug: a process killed mid-step resumes and only redoes the unfinished step", () => {
+test("pull-the-plug: a process killed mid-step resumes and only redoes the unfinished step", async () => {
   const t = setup();
   const fixture = new URL("./fixtures/crash-worker.ts", import.meta.url).pathname;
 
@@ -126,17 +126,19 @@ test("pull-the-plug: a process killed mid-step resumes and only redoes the unfin
   });
   assert.equal(killed.signal, "SIGKILL");
   const afterCrash = t.store();
-  assert.equal(afterCrash.isDone({ repo: "one", stage: "scout" }), true);
-  assert.equal(afterCrash.get({ repo: "one", stage: "fixer" })?.status, "running");
-  assert.equal(afterCrash.get({ repo: "two", stage: "scout" }), undefined);
+  assert.equal(await afterCrash.isDone({ repo: "one", stage: "scout" }), true);
+  assert.equal((await afterCrash.get({ repo: "one", stage: "fixer" }))?.status, "running");
+  assert.equal(await afterCrash.get({ repo: "two", stage: "scout" }), undefined);
 
   const resumed = spawnSync(process.execPath, [fixture, t.dir], { env: { ...process.env, CRASH_AT: "" } });
   assert.equal(resumed.status, 0, resumed.stderr.toString());
   const finalStore = t.store();
-  assert.equal(finalStore.list().length, 6);
-  assert.ok(finalStore.list().every((s) => s.status === "done"));
-  assert.equal(finalStore.get({ repo: "one", stage: "scout" })?.attempts, 1);
-  assert.equal(finalStore.get({ repo: "one", stage: "fixer" })?.attempts, 2);
+  const finalSteps = await finalStore.list();
+  assert.equal(finalSteps.length, 6);
+  assert.ok(finalSteps.every((s) => s.status === "done"));
+  assert.equal((await finalStore.get({ repo: "one", stage: "scout" }))?.attempts, 1);
+  assert.equal((await finalStore.get({ repo: "one", stage: "fixer" }))?.attempts, 2);
+  assert.equal((await finalStore.runs.list()).length, 6, "the crashed run is recovered, not submitted twice");
 
   const starts = t.events().filter((e) => e.event === "step_start" && e.repo === "one" && e.stage === "scout");
   assert.equal(starts.length, 1);

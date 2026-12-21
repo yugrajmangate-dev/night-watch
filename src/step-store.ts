@@ -1,112 +1,74 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync, openSync, fsyncSync, closeSync } from "node:fs";
-import { dirname } from "node:path";
-import type { Json, StepId, StepRecord } from "./types.ts";
-
-interface StoreFile {
-  version: 1;
-  steps: Record<string, StepRecord>;
-}
+import { FileDurableRunStore } from "@future-agi/omega-core";
+import type { DurableRunRecord } from "@future-agi/omega-core";
+import { ensureOmegaHome } from "./omega-home.ts";
+import type { Json, StepId, StepRecord, StepStatus } from "./types.ts";
 
 export function stepKey(step: StepId): string {
   return `${step.repo}:${step.stage}`;
 }
 
+/** The step a durable run stands for, or undefined for a run that is not a step. */
+export function stepOf(metadata: unknown): StepId | undefined {
+  const { repo, stage } = (metadata ?? {}) as Record<string, unknown>;
+  return typeof repo === "string" && typeof stage === "string" ? { repo, stage } : undefined;
+}
+
+function toStatus(run: DurableRunRecord): StepStatus {
+  if (run.status === "succeeded") return "done";
+  if (run.status === "failed" || run.status === "cancelled") return "failed";
+  return run.status === "running" ? "running" : "queued";
+}
+
+/** A crash leaves one run that Omega re-queues with a checkpoint, so each "queued" checkpoint is one more try. */
+function tries(run: DurableRunRecord): number {
+  return 1 + run.checkpoints.filter((c) => c.status === "queued").length;
+}
+
+function toRecord(step: StepId, runs: DurableRunRecord[]): StepRecord {
+  const latest = runs[runs.length - 1] as DurableRunRecord;
+  const status = toStatus(latest);
+  return {
+    ...step,
+    status,
+    attempts: runs.reduce((sum, run) => sum + tries(run), 0),
+    startedAt: latest.startedAt ?? latest.createdAt,
+    finishedAt: latest.endedAt,
+    result: status === "done" ? (JSON.parse(latest.output?.content as string) as Json) : undefined,
+    error: status === "failed" ? latest.error : undefined,
+  };
+}
+
 /**
- * Durable step ledger. Every change is written to disk (temp file, fsync, rename) before the
- * call returns, so a killed process never leaves a half-written file and a restart sees every
- * step that was recorded.
+ * The step ledger: a {repo, stage} view over Omega's FileDurableRunStore. Each try at a step is a durable
+ * run whose metadata names the step. Writes go through Omega's DurableRunController (see runner.ts); this
+ * class only reads, so there is one source of truth on disk.
  */
 export class StepStore {
-  readonly path: string;
-  private readonly now: () => Date;
-  private data: StoreFile;
+  readonly runs: FileDurableRunStore;
 
-  constructor(path: string, now: () => Date = () => new Date()) {
-    this.path = path;
-    this.now = now;
-    this.data = this.load();
+  constructor(path: string) {
+    ensureOmegaHome();
+    this.runs = new FileDurableRunStore(path);
   }
 
-  private load(): StoreFile {
-    let raw: string;
-    try {
-      raw = readFileSync(this.path, "utf8");
-    } catch (err) {
-      if ((err as NodeJS.ErrnoException).code === "ENOENT") return { version: 1, steps: {} };
-      throw err;
+  /** The latest state of every step, in the order the steps were first started. */
+  async list(): Promise<StepRecord[]> {
+    const byStep = new Map<string, { step: StepId; runs: DurableRunRecord[] }>();
+    for (const run of await this.runs.list()) {
+      const step = stepOf(run.metadata);
+      if (!step) continue;
+      const entry = byStep.get(stepKey(step)) ?? { step, runs: [] };
+      entry.runs.push(run);
+      byStep.set(stepKey(step), entry);
     }
-    const parsed = JSON.parse(raw) as StoreFile;
-    if (parsed?.version !== 1 || typeof parsed.steps !== "object" || parsed.steps === null) {
-      throw new Error(`step store ${this.path} has an unsupported format`);
-    }
-    return parsed;
+    return [...byStep.values()].map((entry) => toRecord(entry.step, entry.runs));
   }
 
-  private save(): void {
-    mkdirSync(dirname(this.path), { recursive: true });
-    const tmp = `${this.path}.${process.pid}.tmp`;
-    writeFileSync(tmp, JSON.stringify(this.data, null, 2));
-    const fd = openSync(tmp, "r");
-    try {
-      fsyncSync(fd);
-    } finally {
-      closeSync(fd);
-    }
-    renameSync(tmp, this.path);
+  async get(step: StepId): Promise<StepRecord | undefined> {
+    return (await this.list()).find((record) => stepKey(record) === stepKey(step));
   }
 
-  get(step: StepId): StepRecord | undefined {
-    return this.data.steps[stepKey(step)];
-  }
-
-  isDone(step: StepId): boolean {
-    return this.get(step)?.status === "done";
-  }
-
-  list(): StepRecord[] {
-    return Object.values(this.data.steps);
-  }
-
-  /** Record that a step began. Returns the attempt number (1 for a first try). */
-  markStarted(step: StepId): number {
-    const attempts = (this.get(step)?.attempts ?? 0) + 1;
-    this.data.steps[stepKey(step)] = {
-      repo: step.repo,
-      stage: step.stage,
-      status: "running",
-      attempts,
-      startedAt: this.now().toISOString(),
-    };
-    this.save();
-    return attempts;
-  }
-
-  markDone(step: StepId, result: Json): void {
-    const current = this.requireRecord(step);
-    this.data.steps[stepKey(step)] = {
-      ...current,
-      status: "done",
-      finishedAt: this.now().toISOString(),
-      result,
-      error: undefined,
-    };
-    this.save();
-  }
-
-  markFailed(step: StepId, error: string): void {
-    const current = this.requireRecord(step);
-    this.data.steps[stepKey(step)] = {
-      ...current,
-      status: "failed",
-      finishedAt: this.now().toISOString(),
-      error,
-    };
-    this.save();
-  }
-
-  private requireRecord(step: StepId): StepRecord {
-    const record = this.get(step);
-    if (!record) throw new Error(`step ${stepKey(step)} was never started`);
-    return record;
+  async isDone(step: StepId): Promise<boolean> {
+    return (await this.get(step))?.status === "done";
   }
 }
