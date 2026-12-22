@@ -100,6 +100,41 @@ test("crashes and step errors in the log are admitted; a clean second pass is no
   assert.ok(wrong.some((w) => /scout failed .*no network.*A later try worked/.test(w)));
 });
 
+test("an npm check that ran in several package folders gets a row per folder", () => {
+  const folders = [
+    { folder: "client", status: "issues" as const, summary: "no test script in package.json" },
+    { folder: "server", status: "ok" as const, summary: "npm test passed" },
+  ];
+  const checks = scout.checks.map((c) => (c.check === "tests" ? { ...c, status: "issues" as const, folders } : c));
+  const missing = { ...finding("tests", "missing", "medium"), id: "tests:client/missing", data: { folder: "client" } };
+  const page = buildReport(night({ scout: { ...scout, checks, findings: [...scout.findings, missing] } }));
+  const rows = page.repos[0]?.rows.filter((r) => r.cells[0]?.startsWith("Tests")) ?? [];
+  assert.deepEqual(rows.map((r) => [r.cells[0], r.cells[3], r.tone]), [
+    ["Tests (client)", "1", "warn"],
+    ["Tests (server)", "–", "good"],
+  ]);
+});
+
+test("the report says what changed between the first and the last pass of the night", () => {
+  const later: ScoutReport = {
+    ...scout,
+    checks: scout.checks.map((c) => (c.check === "sync" ? { ...c, summary: "pulled main at def5678" } : c)),
+    findings: [...scout.findings.filter((f) => f.id !== "outdated:big"), finding("audit", "fresh", "critical")],
+  };
+  const repo = (s: ScoutReport): RepoNight => ({ repo: "web", scout: s, fixer, unfinished: [] });
+  const passes = [
+    { n: 1, startedAt: "2026-12-21T20:00:00.000Z", finishedAt: "2026-12-21T20:05:00.000Z", repos: [repo(scout)] },
+    { n: 2, startedAt: "2026-12-21T20:30:00.000Z", finishedAt: "2026-12-21T20:34:00.000Z", repos: [repo(later)] },
+  ];
+  const page = buildReport({ ...night(), passes });
+  assert.match(page.passes[0] ?? "", /^2 passes from .* to .*; 2 finished\.$/);
+  assert.match(page.passes[1] ?? "", /^web, pass 1 to pass 2: new commits \(abc1234 → def5678\); 1 new finding: fresh title; 1 finding gone: big title\.$/);
+  assert.match(renderMarkdown(page), /## Across the night\n\n- 2 passes/);
+  const same = buildReport({ ...night(), passes: passes.map((p) => ({ ...p, repos: [repo(scout)] })) });
+  assert.match(same.passes[1] ?? "", /pass 1 to pass 2: no change\./);
+  assert.deepEqual(buildReport(night()).passes, []);
+});
+
 function model(note: string): ModelProvider {
   return { id: "google:test-model", supports: ["text"], generate: async () => ({ content: JSON.stringify({ note }) }) };
 }
@@ -123,7 +158,7 @@ test("a skipped check reaches the agent as a limit of Night Watch, not a fault o
     },
   };
   await writeNote({ repo: "web", scout: { ...scout, checks }, unfinished: [] }, provider);
-  assert.match(prompt, /nightWatchCouldNotCheck.*Night Watch does not look in subfolders yet/s);
+  assert.match(prompt, /nightWatchCouldNotCheck.*no package\.json in the repo or the two folder levels below it/s);
 
   prompt = "";
   const nothing = await writeNote({ repo: "web", scout: { ...scout, checks, findings: [] }, unfinished: [] }, provider);
@@ -149,7 +184,7 @@ test("a repo that failed still appears in the written report", async () => {
       reporter: () => ({ note: "Fine.", agentError: null }),
     },
   });
-  await writeMorningReport({ date: "2026-12-21", repos: ["web", "broken"], store, outDir, allowPush: false }, true);
+  await writeMorningReport({ date: "2026-12-21", repos: ["web", "broken"], passes: [{ n: 1, store }], outDir, allowPush: false }, true);
   const md = readFileSync(join(outDir, "morning-report.md"), "utf8");
   assert.match(md, /### broken\n\nNot checked tonight/);
   assert.match(md, /broken: scout failed at .*git clone failed.*did not recover/);

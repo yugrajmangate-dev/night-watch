@@ -11,6 +11,8 @@ import type { EditContext } from "./tools/fix.ts";
 import { repoDir } from "./tools/git.ts";
 import { checkAudit, checkTests, installDeps } from "./tools/npm.ts";
 import { checkDocsDrift, readmeName } from "./tools/readme.ts";
+import { ROOT, folderOf, inFolder } from "./tools/result.ts";
+import { message } from "./errors.ts";
 import type { RepoConfig } from "./types.ts";
 
 /** `kept`: tests passed with it. `rejected`: tried and undone. `left`: not tried, a person has to decide. */
@@ -63,8 +65,9 @@ export function pushAllowed(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.ALLOW_PUSH === "true";
 }
 
-function message(err: unknown): string {
-  return err instanceof Error ? err.message : String(err);
+/** The package folder a fix works in: a dependency's own folder, the repo root for README fixes. */
+function fixFolder({ check, data }: Finding): string {
+  return check === "outdated" ? folderOf(data) : ROOT;
 }
 
 /** The safe kinds of finding. Everything else is left for a person. */
@@ -80,6 +83,7 @@ class FixBench {
   private readonly opts: FixerOptions;
   private readonly edit: EditContext;
   private readonly findings: Map<string, Finding>;
+  private readonly baselines = new Map<string, Promise<string | null>>();
   private queue: Promise<unknown> = Promise.resolve();
   private broken: string | null = null;
 
@@ -95,15 +99,28 @@ class FixBench {
     return this.edit.dir;
   }
 
-  /** Without passing tests on the untouched code, no fix can be verified. Returns why, or null. */
-  async baseline(): Promise<string | null> {
+  /**
+   * Without passing tests on the untouched code of a package folder, no fix there can be verified. Returns
+   * why, or null. Each folder is checked once.
+   */
+  baseline(folder: string): Promise<string | null> {
+    const known = this.baselines.get(folder);
+    if (known) return known;
+    const result = this.checkBaseline(folder);
+    this.baselines.set(folder, result);
+    return result;
+  }
+
+  private async checkBaseline(folder: string): Promise<string | null> {
+    const where = folder === ROOT ? "" : ` in ${folder}`;
+    const dir = join(this.dir, folder);
     try {
-      await installDeps(this.dir, this.edit.run);
+      await installDeps(dir, this.edit.run);
     } catch (err) {
-      return message(err);
+      return `${message(err)}${where}`;
     }
-    const tests = await checkTests(this.dir, this.edit.run);
-    return tests.status === "ok" ? null : `no passing tests to verify a fix with (${tests.summary})`;
+    const tests = await checkTests(dir, this.edit.run);
+    return tests.status === "ok" ? null : `no passing tests${where} to verify a fix with (${tests.summary})`;
   }
 
   /** Try one finding. Calls queue up: they all share one working copy. */
@@ -120,8 +137,9 @@ class FixBench {
     if (known && known.status !== "left") return known;
     const { title } = finding;
     let fix: Fix;
-    if (this.broken) {
-      fix = { id, title, status: "left", detail: this.broken, patch: null };
+    const blocked = this.broken ?? (await this.baseline(fixFolder(finding)));
+    if (blocked) {
+      fix = { id, title, status: "left", detail: blocked, patch: null };
     } else {
       try {
         fix = { id, title, status: "kept", ...(await this.applyAndVerify(finding, replacement)) };
@@ -137,14 +155,16 @@ class FixBench {
   }
 
   private async applyAndVerify(finding: Finding, replacement?: string): Promise<{ detail: string; patch: string }> {
+    const folder = fixFolder(finding);
     const detail = await this.apply(finding, replacement);
     const readme = readmeName(this.dir);
     const bump = finding.check === "outdated";
-    await this.branch.stage(bump ? ["package.json", "package-lock.json"] : [".env.example", ...(readme ? [readme] : [])]);
+    const files = bump ? ["package.json", "package-lock.json"].map((file) => join(folder, file)) : [".env.example", ...(readme ? [readme] : [])];
+    await this.branch.stage(files);
     if (finding.check === "docs_drift" && checkDocsDrift(this.dir).issues.some((issue) => issue.id === finding.id)) {
       throw new Error("the README still does not match after the change");
     }
-    const tests = await checkTests(this.dir, this.edit.run);
+    const tests = await checkTests(join(this.dir, folder), this.edit.run);
     if (tests.status !== "ok") throw new Error(`${tests.summary} with this change (${detail})`);
 
     const text = await this.branch.commit(`${bump ? "Bump " : "Docs: "}${detail}`);
@@ -155,8 +175,13 @@ class FixBench {
     return { detail, patch };
   }
 
-  private async apply({ check, data }: Finding, replacement?: string): Promise<string> {
-    if (check === "outdated") return bumpPackage(this.edit, data);
+  private async apply(finding: Finding, replacement?: string): Promise<string> {
+    const { check, data } = finding;
+    if (check === "outdated") {
+      const folder = fixFolder(finding);
+      const detail = await bumpPackage({ ...this.edit, dir: join(this.dir, folder) }, data);
+      return folder === ROOT ? detail : `${folder}: ${detail}`;
+    }
     if (check === "links") return this.applyLink(data, replacement);
     if (data.kind === "env_missing") return addEnvExample(this.edit, data);
     if (data.kind === "env_undocumented") return documentEnv(this.edit, data);
@@ -179,10 +204,10 @@ class FixBench {
   }
 
   /** Put the working copy back, installed packages included. If that fails, no later test run can be trusted. */
-  private async undo({ check }: Finding): Promise<void> {
+  private async undo(finding: Finding): Promise<void> {
     try {
       await this.branch.discard();
-      if (check === "outdated") await installDeps(this.dir, this.edit.run);
+      if (finding.check === "outdated") await installDeps(join(this.dir, fixFolder(finding)), this.edit.run);
     } catch (err) {
       this.broken = `the working copy could not be restored after an earlier fix: ${message(err)}`;
     }
@@ -247,13 +272,17 @@ async function askAgent(bench: FixBench, safe: Finding[], provider: ModelProvide
 }
 
 async function recheckAudit(bench: FixBench, opts: FixerOptions): Promise<Pick<FixReport, "resolved" | "auditError">> {
-  const before = opts.scout.findings.filter((f) => f.check === "audit").map((f) => f.id);
+  const before = opts.scout.findings.filter((f) => f.check === "audit");
   if (before.length === 0) return { resolved: [], auditError: null };
+  const still = new Set<string>();
   try {
-    const after = await checkAudit(bench.dir, opts.run ?? runCommand);
-    if (after.status === "skipped") return { resolved: [], auditError: null };
-    const still = new Set(after.issues.map((issue) => issue.id));
-    return { resolved: before.filter((id) => !still.has(id)), auditError: null };
+    for (const folder of new Set(before.map((f) => folderOf(f.data)))) {
+      const after = inFolder(await checkAudit(join(bench.dir, folder), opts.run ?? runCommand), folder);
+      // A folder that cannot be audited again proves nothing gone.
+      const open = after.status === "skipped" ? before.filter((f) => folderOf(f.data) === folder) : after.issues;
+      for (const issue of open) still.add(issue.id);
+    }
+    return { resolved: before.map((f) => f.id).filter((id) => !still.has(id)), auditError: null };
   } catch (err) {
     return { resolved: [], auditError: message(err) };
   }
@@ -297,14 +326,21 @@ export async function runFixer(opts: FixerOptions): Promise<FixReport> {
   report.base = await bench.branch.start();
   report.branch = bench.branch.name;
   try {
-    report.blocked = await bench.baseline();
-    if (report.blocked) {
-      const detail = report.blocked;
-      report.fixes = safe.map(({ id, title }) => ({ id, title, status: "left", detail, patch: null }));
+    const ready: Finding[] = [];
+    const reasons = new Set<string>();
+    for (const finding of safe) {
+      const blocked = await bench.baseline(fixFolder(finding));
+      if (blocked) reasons.add(blocked);
+      else ready.push(finding);
+    }
+    if (ready.length === 0) {
+      report.blocked = [...reasons].join("; ");
+      for (const { id } of safe) await bench.attempt(id);
+      report.fixes = [...bench.fixes.values()];
       return report;
     }
     mkdirSync(patches, { recursive: true });
-    report.agentError = await askAgent(bench, safe, opts.provider);
+    report.agentError = await askAgent(bench, ready, opts.provider);
     for (const { id } of safe) if (!bench.fixes.has(id)) await bench.attempt(id);
     report.fixes = [...bench.fixes.values()];
     const kept = report.fixes.filter((f) => f.status === "kept");

@@ -2,8 +2,8 @@
 import type { Fix } from "./fixer.ts";
 import type { Night, RepoNight } from "./night.ts";
 import type { Finding } from "./scout.ts";
-import { SEVERITIES } from "./tools/result.ts";
-import type { CheckName, Severity } from "./tools/result.ts";
+import { ROOT, SEVERITIES, folderOf } from "./tools/result.ts";
+import type { CheckName, CheckStatus, Severity } from "./tools/result.ts";
 
 export interface Row {
   cells: string[];
@@ -24,6 +24,8 @@ export interface ReportPage {
   date: string;
   subtitle: string;
   tldr: { label: string; text: string }[];
+  /** How the passes of the night went, and what changed between the first and the last. */
+  passes: string[];
   repos: RepoSection[];
   fixed: Row[];
   human: Row[];
@@ -34,8 +36,8 @@ export const REPO_COLUMNS = ["Check", "Result", "Fixed", "Needs you"];
 export const FIXED_COLUMNS = ["Repo", "Change", "Patch"];
 export const HUMAN_COLUMNS = ["Severity", "Repo", "What", "Why it is yours"];
 
-/** Said wherever the npm checks were skipped: the gap is in Night Watch, not in the repo. */
-export const NO_TOP_PACKAGE = "no package.json in the repo's top folder; Night Watch does not look in subfolders yet";
+/** Said wherever the npm checks were skipped: the gap is in what Night Watch looks at, not in the repo. */
+export const NO_PACKAGE = "no package.json in the repo or the two folder levels below it";
 
 const LABELS: Record<CheckName, string> = {
   sync: "Sync",
@@ -73,8 +75,13 @@ function worst(findings: Finding[]): Severity {
   return SEVERITIES[Math.max(...findings.map((f) => SEVERITIES.indexOf(f.severity)))] as Severity;
 }
 
+function packageName({ data }: Finding): string {
+  const folder = folderOf(data);
+  return folder === ROOT ? String(data.package) : `${folder}/${String(data.package)}`;
+}
+
 function names(findings: Finding[], max = 4): string {
-  const all = findings.map((f) => String(f.data.package));
+  const all = findings.map(packageName);
   return all.length > max ? `${all.slice(0, max).join(", ")} and ${all.length - max} more` : all.join(", ");
 }
 
@@ -120,19 +127,43 @@ function humanRows(repo: RepoNight): { severity: Severity; row: Row }[] {
   return rows;
 }
 
-function checkRow(repo: RepoNight, check: CheckName): Row {
-  const result = repo.scout?.checks.find((c) => c.check === check);
-  if (!result) return { cells: [LABELS[check], "Not checked", "–", "–"], tone: "bad" };
-  if (result.status === "skipped" || result.status === "error") {
-    const why = result.status === "error" ? "Could not run" : "Not checked";
-    return { cells: [LABELS[check], clip(`${why}: ${result.summary}`, 120), "–", "–"], tone: "warn" };
+/** One check in one place: the whole repo, or one package folder of an npm check. */
+interface CheckPart {
+  check: CheckName;
+  label: string;
+  status: CheckStatus;
+  summary: string;
+  /** Set for a package folder, so its findings can be told apart. */
+  folder?: string;
+}
+
+/** Every check of a repo, with an npm check that ran in several package folders split into one part each. */
+export function checkParts(repo: RepoNight): CheckPart[] {
+  return (repo.scout?.checks ?? []).flatMap(({ check, status, summary, folders }): CheckPart[] => {
+    if (!folders) return [{ check, label: LABELS[check], status, summary }];
+    return folders.map((f) => ({ check, label: `${LABELS[check]} (${f.folder})`, status: f.status, summary: f.summary, folder: f.folder }));
+  });
+}
+
+function partRow(repo: RepoNight, part: CheckPart): Row {
+  const { check, label, status, summary } = part;
+  if (status === "skipped" || status === "error") {
+    const why = status === "error" ? "Could not run" : "Not checked";
+    return { cells: [label, clip(`${why}: ${summary}`, 120), "–", "–"], tone: "warn" };
   }
-  const total = repo.scout?.findings.filter((f) => f.check === check).length ?? 0;
-  const open = openFindings(repo).filter((f) => f.check === check);
+  const here = (f: Finding) => f.check === check && (part.folder === undefined || folderOf(f.data) === part.folder);
+  const total = repo.scout?.findings.filter(here).length ?? 0;
+  const open = openFindings(repo).filter(here);
   const serious = open.length > 0 && SEVERITIES.indexOf(worst(open)) >= SEVERITIES.indexOf("high");
   const tone = open.length === 0 ? "good" : serious ? "bad" : "warn";
-  const cells = [LABELS[check], clip(result.summary, 120), total > 0 ? String(total - open.length) : "–", total > 0 ? String(open.length) : "–"];
+  const cells = [label, clip(summary, 120), total > 0 ? String(total - open.length) : "–", total > 0 ? String(open.length) : "–"];
   return { cells, tone };
+}
+
+function checkRows(repo: RepoNight, check: CheckName): Row[] {
+  const parts = checkParts(repo).filter((part) => part.check === check);
+  if (parts.length === 0) return [{ cells: [LABELS[check], "Not checked", "–", "–"], tone: "bad" }];
+  return parts.map((part) => partRow(repo, part));
 }
 
 function repoSection(repo: RepoNight, date: string): RepoSection {
@@ -142,26 +173,28 @@ function repoSection(repo: RepoNight, date: string): RepoSection {
     repo: repo.repo,
     subtitle: sync ?? "Not checked tonight",
     note: repo.note ?? null,
-    rows: SHOWN.map((check) => checkRow(repo, check)),
+    rows: SHOWN.flatMap((check) => checkRows(repo, check)),
     apply: keptFixes(repo).length > 0 ? `git am <night-watch>/runs/${date}/patches/${repo.repo}/*.patch` : null,
     pullRequest: fixer?.pullRequest ?? null,
   };
 }
 
-/** Restarts: a "start" line that follows another one with no "pass_finish" between them. */
+/** Events after which the process is still busy: a new start that follows one of them means it was killed. */
+const BUSY = new Set(["start", "pass_start", "pass_wait"]);
+const AT_REST = new Set(["pass_finish", "night_end"]);
+
+/** Restarts: a "start" line while the process was in a pass or waiting for the next one. */
 function interruptions(log: Night["log"]): string[] {
   const lines: string[] = [];
   let last: Night["log"][number] | undefined;
-  let open = false;
+  let busy = false;
   for (const entry of log) {
-    if (entry.event === "start") {
-      if (open && last) {
-        const kept = count(Number(entry.resumedDoneSteps ?? 0), "finished step");
-        lines.push(`The process stopped before the pass was done, after ${clock(last.ts)} and was started again at ${clock(entry.ts)}; ${kept} kept.`);
-      }
-      open = true;
+    if (entry.event === "start" && busy && last) {
+      const kept = count(Number(entry.resumedDoneSteps ?? 0), "finished step");
+      lines.push(`The process stopped unexpectedly after ${clock(last.ts)} and was started again at ${clock(entry.ts)}; ${kept} kept.`);
     }
-    if (entry.event === "pass_finish") open = false;
+    if (BUSY.has(entry.event)) busy = true;
+    if (AT_REST.has(entry.event)) busy = false;
     last = entry;
   }
   return lines;
@@ -173,7 +206,8 @@ function stepErrors(night: Night): string[] {
     .map((entry) => {
       const repo = night.repos.find((r) => r.repo === entry.repo);
       const outcome = repo?.unfinished.includes(String(entry.stage)) ? "It did not recover." : "A later try worked.";
-      return `${entry.repo}: ${entry.stage} failed at ${clock(entry.ts)} (${clip(String(entry.error))}). ${outcome}`;
+      const pass = entry.pass === undefined ? "" : ` in pass ${String(entry.pass)}`;
+      return `${entry.repo}: ${entry.stage} failed${pass} at ${clock(entry.ts)} (${clip(String(entry.error))}). ${outcome}`;
     });
 }
 
@@ -181,13 +215,14 @@ function repoTrouble(repo: RepoNight): string[] {
   const { scout, fixer } = repo;
   const name = repo.repo;
   const lines: string[] = [];
-  for (const check of scout?.checks.filter((c) => c.status === "error") ?? []) {
-    lines.push(`${name}: the ${LABELS[check.check]} check could not run (${clip(check.summary)}).`);
+  const parts = checkParts(repo);
+  for (const part of parts.filter((p) => p.status === "error")) {
+    lines.push(`${name}: the ${part.label} check could not run (${clip(part.summary)}).`);
   }
-  const skipped = scout?.checks.filter((c) => c.status === "skipped") ?? [];
-  for (const reason of new Set(skipped.map((c) => c.summary))) {
-    const which = skipped.filter((c) => c.summary === reason).map((c) => LABELS[c.check]);
-    const where = reason === "no package.json" ? NO_TOP_PACKAGE : reason;
+  const skipped = parts.filter((p) => p.status === "skipped");
+  for (const reason of new Set(skipped.map((p) => p.summary))) {
+    const which = skipped.filter((p) => p.summary === reason).map((p) => p.label);
+    const where = reason === "no package.json" ? NO_PACKAGE : reason;
     lines.push(`${name}: blind spot, not checked: ${which.join(", ")} (${where}).`);
   }
   if (scout?.agentError) lines.push(`${name}: Scout's model failed, so fixed rules rated the findings (${clip(scout.agentError)}).`);
@@ -240,6 +275,59 @@ function subtitle(night: Night): string {
   return `${time}${count(calls, "model call")}`;
 }
 
+const shortSha = (repo: RepoNight) => /at ([0-9a-f]{7,40})/.exec(repo.scout?.checks.find((c) => c.check === "sync")?.summary ?? "")?.[1];
+const testsState = (repo: RepoNight) => repo.scout?.checks.find((c) => c.check === "tests")?.summary ?? "not checked";
+
+function titles(findings: Finding[], max = 3): string {
+  const all = findings.map((f) => clip(f.title, 60));
+  return all.length > max ? `${all.slice(0, max).join(", ")} and ${all.length - max} more` : all.join(", ");
+}
+
+/** What differs in one repo between two passes, in plain words. */
+export function repoChanges(first: RepoNight, last: RepoNight): string[] {
+  const changes: string[] = [];
+  const [was, now] = [shortSha(first), shortSha(last)];
+  if (was !== now) changes.push(`new commits (${was ?? "?"} → ${now ?? "?"})`);
+  const before = new Set(first.scout?.findings.map((f) => f.id));
+  const after = new Set(last.scout?.findings.map((f) => f.id));
+  const added = (last.scout?.findings ?? []).filter((f) => !before.has(f.id));
+  const gone = (first.scout?.findings ?? []).filter((f) => !after.has(f.id));
+  if (added.length > 0) changes.push(`${count(added.length, "new finding")}: ${titles(added)}`);
+  if (gone.length > 0) changes.push(`${count(gone.length, "finding")} gone: ${titles(gone)}`);
+  if (testsState(first) !== testsState(last)) changes.push(`tests went from "${testsState(first)}" to "${testsState(last)}"`);
+  const [fixesBefore, fixesAfter] = [keptFixes(first).length, keptFixes(last).length];
+  if (fixesBefore !== fixesAfter) changes.push(`verified fixes went from ${fixesBefore} to ${fixesAfter}`);
+  return changes;
+}
+
+function passSpan(passes: NonNullable<Night["passes"]>): string {
+  const finished = passes.filter((p) => p.finishedAt).length;
+  const first = passes[0]?.startedAt;
+  const end = passes.at(-1)?.finishedAt ?? passes.at(-1)?.startedAt;
+  const span = first && end ? ` from ${clock(first)} to ${clock(end)}` : "";
+  return `${count(passes.length, "pass", "passes")}${span}; ${finished} finished.`;
+}
+
+/** One line on the passes, then one per repo on what changed between its first and its last checked pass. */
+function acrossTheNight(night: Night): string[] {
+  const passes = night.passes ?? [];
+  if (passes.length === 0) return [];
+  const lines = [passSpan(passes)];
+  for (const { repo } of night.repos) {
+    const seen = passes.filter((p) => p.repos.some((r) => r.repo === repo && r.scout));
+    const first = seen[0];
+    const last = seen.at(-1);
+    if (!first || !last) lines.push(`${repo}: not checked in any pass.`);
+    else if (first === last) lines.push(`${repo}: checked in pass ${first.n} only, so there is nothing to compare yet.`);
+    else {
+      const find = (p: typeof first) => p.repos.find((r) => r.repo === repo) as RepoNight;
+      const changes = repoChanges(find(first), find(last));
+      lines.push(`${repo}, pass ${first.n} to pass ${last.n}: ${changes.length > 0 ? changes.join("; ") : "no change"}.`);
+    }
+  }
+  return lines;
+}
+
 export function buildReport(night: Night): ReportPage {
   const human = night.repos
     .flatMap(humanRows)
@@ -253,6 +341,7 @@ export function buildReport(night: Night): ReportPage {
     date: night.date,
     subtitle: subtitle(night),
     tldr: tldr(night, human, wrong),
+    passes: acrossTheNight(night),
     repos: night.repos.map((repo) => repoSection(repo, night.date)),
     fixed,
     human,

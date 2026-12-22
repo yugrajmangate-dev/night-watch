@@ -1,13 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { childEnv, runCommand } from "../src/tools/exec.ts";
 import type { CommandResult, RunCommand } from "../src/tools/exec.ts";
 import { repoDir, syncRepo } from "../src/tools/git.ts";
-import { checkAudit, checkOutdated, checkTests, updateType } from "../src/tools/npm.ts";
+import { checkAudit, checkOutdated, checkTests, packageFolders, updateType } from "../src/tools/npm.ts";
+import { checked, combine, inFolder, notRun } from "../src/tools/result.ts";
 import { checkDocsDrift, checkLinks, extractLinks, readmeEnvVars } from "../src/tools/readme.ts";
 
 const FIXTURES = join(import.meta.dirname, "fixtures");
@@ -116,6 +117,33 @@ test("checkAudit maps severities, advisories and fixes", async () => {
   assert.match(transitive?.reason ?? "", /left-pad/);
   assert.equal(transitive?.data.fix, null);
   assert.equal(transitive?.data.fixAvailable, true);
+});
+
+test("packageFolders finds package.json up to two levels down, skipping node_modules and hidden folders", () => {
+  const dir = tmp();
+  for (const folder of ["server", "client", "packages/ui", "packages/ui/deep/x", "node_modules/x", ".cache", "docs"]) {
+    mkdirSync(join(dir, folder), { recursive: true });
+    if (folder !== "docs") writeFileSync(join(dir, folder, "package.json"), "{}");
+  }
+  assert.deepEqual(packageFolders(dir), ["client", "packages/ui", "server"]);
+  writeFileSync(join(dir, "package.json"), "{}");
+  assert.deepEqual(packageFolders(dir)[0], ".");
+  assert.deepEqual(packageFolders(tmp()), ["."], "with none, the root is checked and says so");
+});
+
+test("results of several folders are combined, with ids and titles that name the folder", () => {
+  const issue = { id: "outdated:express", title: "express can go to 5", severity: "medium" as const, reason: "r", data: {} };
+  const server = inFolder(checked("outdated", [issue], "1 outdated packages"), "server");
+  assert.equal(server.issues[0]?.id, "outdated:server/express");
+  assert.equal(server.issues[0]?.data.folder, "server");
+  assert.equal(inFolder(server, "."), server);
+  const client = notRun("outdated", "error", "npm ci failed");
+  const both = combine("outdated", [{ folder: "client", result: client }, { folder: "server", result: server }]);
+  assert.equal(both.status, "issues");
+  assert.equal(both.summary, "client: npm ci failed; server: 1 outdated packages");
+  assert.deepEqual(both.folders?.map((f) => f.status), ["error", "issues"]);
+  const root = checked("outdated", [], "0 outdated packages");
+  assert.equal(combine("outdated", [{ folder: ".", result: root }]), root);
 });
 
 test("updateType compares versions", () => {

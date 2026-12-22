@@ -61,16 +61,17 @@ function scripted(...script: Reply[]) {
 }
 
 /** A real git clone in a temporary workspace, with npm and gh played by a function. */
-function setup(opts: { badPackage?: string; testsFail?: boolean; url?: string } = {}) {
+function setup(opts: { badPackage?: string; testsFail?: boolean; url?: string; folder?: string } = {}) {
   const root = mkdtempSync(join(tmpdir(), "nw-fix-"));
   const dir = join(root, "workspace", "demo");
-  mkdirSync(dir, { recursive: true });
+  const pkgDir = join(dir, opts.folder ?? ".");
+  mkdirSync(pkgDir, { recursive: true });
   const pkg = {
     name: "demo",
     scripts: { test: "check", typecheck: "tsc" },
     dependencies: { good: "^1.0.0", bad: "~2.0.0", major: "^1.0.0" },
   };
-  writeFileSync(join(dir, "package.json"), `${JSON.stringify(pkg, null, 2)}\n`);
+  writeFileSync(join(pkgDir, "package.json"), `${JSON.stringify(pkg, null, 2)}\n`);
   writeFileSync(join(dir, "README.md"), README);
   writeFileSync(join(dir, ".env.example"), "# Which mode\nAPP_MODE=\n");
   const git = (...args: string[]) =>
@@ -81,10 +82,11 @@ function setup(opts: { badPackage?: string; testsFail?: boolean; url?: string } 
 
   const commands: string[] = [];
   const ok = (more: Partial<CommandResult> = {}): CommandResult => ({ code: 0, stdout: "", stderr: "", timedOut: false, ...more });
-  const readPkg = () => JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+  const readPkg = () => JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
   const run: RunCommand = async (file, args, o) => {
     if (file === "git" && !args.includes("push") && !args.includes("ls-remote")) return runCommand(file, args, o);
     commands.push([file, ...args].join(" "));
+    if (file === "npm" && o.cwd !== pkgDir) return ok({ code: 1, stderr: `npm ran in ${o.cwd}, not in the package folder` });
     if (file === "gh") return ok({ stdout: args[1] === "create" ? "https://github.com/me/demo/pull/7\n" : "" });
     if (args[0] === "test") {
       writeFileSync(join(dir, "coverage.txt"), "written by the tests");
@@ -96,7 +98,7 @@ function setup(opts: { badPackage?: string; testsFail?: boolean; url?: string } 
       const next = readPkg();
       const prefix = args.find((a) => a.startsWith("--save-prefix="))?.split("=")[1] ?? "";
       next.dependencies[spec[1] as string] = prefix + spec[2];
-      writeFileSync(join(dir, "package.json"), `${JSON.stringify(next, null, 2)}\n`);
+      writeFileSync(join(pkgDir, "package.json"), `${JSON.stringify(next, null, 2)}\n`);
     }
     return ok();
   };
@@ -139,6 +141,18 @@ test("keeps a bump that passes the tests, undoes one that breaks them, and leave
   assert.equal(t.git("status", "--porcelain"), "");
   t.git("am", join(patches, "01-outdated-good.patch"));
   assert.ok(!t.commands.some((c) => c.includes("push") || c.startsWith("gh")), "nothing leaves the machine by default");
+});
+
+test("a dependency in a package folder below the root is bumped and tested in that folder", async () => {
+  const t = setup({ folder: "server" });
+  const finding = bump("good", "1.0.0", "1.2.0");
+  const inServer: Finding = { ...finding, id: "outdated:server/good", data: { ...finding.data, folder: "server" } };
+  const report = await runFixer(t.options([inServer], scripted().provider));
+  assert.deepEqual(statuses(report), { "outdated:server/good": "kept" });
+  assert.equal(report.fixes[0]?.detail, "server: good 1.0.0 → 1.2.0");
+  const patch = readFileSync(join(t.root, "out", report.fixes[0]?.patch ?? ""), "utf8");
+  assert.match(patch, /server\/package\.json/);
+  assert.ok(t.commands.includes("npm test"));
 });
 
 test("README and link fixes: bad replacements are refused, checked ones are kept", async () => {

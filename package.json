@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "node src/index.ts",
+    "night": "node src/index.ts",
     "scout": "node src/scout-cli.ts",
     "test": "node --test test/*.test.ts"
   },

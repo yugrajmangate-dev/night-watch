@@ -5,7 +5,7 @@ import { runPass } from "../../src/runner.ts";
 import { StepStore } from "../../src/step-store.ts";
 import type { StepHandlers } from "../../src/types.ts";
 
-const dir = process.argv[2];
+const dir = process.argv[2] as string;
 const crashAt = process.env.CRASH_AT;
 
 const handler = (stage: string): StepHandlers[string] => (ctx) => {

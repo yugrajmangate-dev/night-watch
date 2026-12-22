@@ -27,6 +27,7 @@ export function renderMarkdown(page: ReportPage): string {
   const parts = [
     `# Morning report, ${page.date}`,
     page.tldr.map(({ label, text }) => `- **${label}:** ${md(text)}`).join("\n"),
+    ...(page.passes.length > 0 ? ["## Across the night", page.passes.map((line) => `- ${md(line)}`).join("\n")] : []),
     "## What was checked",
     ...page.repos.map(mdRepo),
     "## Fixed and verified",
@@ -86,8 +87,10 @@ code { font-size: 13px; overflow-wrap: anywhere; } ul { margin: 4px 0; padding-l
 @media print { body { padding: 0; font-size: 12px; } table { font-size: 11px; } h2 { margin-top: 16px; } .repo { break-inside: avoid; } }
 `;
 
+const htmlList = (lines: string[]) => `<ul>\n${lines.map((line) => `<li>${html(line)}</li>`).join("\n")}\n</ul>`;
+
 export function renderHtml(page: ReportPage): string {
-  const wrong = page.wrong.map((line) => `<li>${html(line)}</li>`).join("\n");
+  const passes = page.passes.length > 0 ? `<h2>Across the night</h2>\n${htmlList(page.passes)}` : "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -102,6 +105,7 @@ export function renderHtml(page: ReportPage): string {
 <div class="tldr">
 ${page.tldr.map(({ label, text }) => `<p><strong>${html(label)}:</strong> ${html(text)}</p>`).join("\n")}
 </div>
+${passes}
 <h2>What was checked</h2>
 ${page.repos.map(htmlRepo).join("\n")}
 <h2>Fixed and verified</h2>
@@ -109,7 +113,7 @@ ${page.fixed.length > 0 ? `${htmlTable(FIXED_COLUMNS, page.fixed, true)}\n<p cla
 <h2>Needs a human</h2>
 ${page.human.length > 0 ? htmlTable(HUMAN_COLUMNS, page.human) : `<p>${NOTHING_OPEN}</p>`}
 <h2>What went wrong in the night</h2>
-${wrong ? `<ul>\n${wrong}\n</ul>` : `<p>${NOTHING_WRONG}</p>`}
+${page.wrong.length > 0 ? htmlList(page.wrong) : `<p>${NOTHING_WRONG}</p>`}
 <footer>Night Watch, ${html(page.subtitle)}. <a href="log.jsonl">Full log</a></footer>
 </body>
 </html>

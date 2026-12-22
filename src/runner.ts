@@ -1,4 +1,5 @@
 import { crewCause, nightCrew } from "./crew.ts";
+import { message } from "./errors.ts";
 import type { RunLogger } from "./logger.ts";
 import type { StepStore } from "./step-store.ts";
 import { StepWorker } from "./step-worker.ts";
@@ -22,10 +23,6 @@ export interface PassOptions {
   onStep?: (repo: string, stage: string) => void;
   /** How old a dead worker's last heartbeat must be before its step is resumed. */
   staleAfterMs?: number;
-}
-
-function message(err: unknown): string {
-  return err instanceof Error ? err.message : String(err);
 }
 
 /** Build the function that does the work of one step: find its handler, run it, log start and end. */

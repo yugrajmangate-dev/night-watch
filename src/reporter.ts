@@ -2,10 +2,10 @@ import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { agent, createOmega, structuredOutput } from "@future-agi/omega-core";
 import type { ModelProvider } from "@future-agi/omega-core";
-import { readLog, repoNight } from "./night.ts";
-import type { Night, RepoNight } from "./night.ts";
+import { latestRepoNight, readLog, repoNight } from "./night.ts";
+import type { Night, PassNight, RepoNight } from "./night.ts";
 import { renderHtml, renderMarkdown } from "./render.ts";
-import { NO_TOP_PACKAGE, buildReport, count, keptFixes, openFindings } from "./report.ts";
+import { NO_PACKAGE, buildReport, count, keptFixes, openFindings } from "./report.ts";
 import type { StepStore } from "./step-store.ts";
 import type { Json } from "./types.ts";
 
@@ -42,7 +42,7 @@ function facts(repo: RepoNight): { [key: string]: Json } {
     checked: ran.map(({ check, summary }) => ({ check, summary })),
     nightWatchCouldNotCheck: checks
       .filter((c) => !ran.includes(c))
-      .map(({ check, summary }) => ({ check, why: summary === "no package.json" ? NO_TOP_PACKAGE : summary })),
+      .map(({ check, summary }) => ({ check, why: summary === "no package.json" ? NO_PACKAGE : summary })),
     fixedAndTested: keptFixes(repo).map((fix) => fix.detail),
     triedAndUndone: (repo.fixer?.fixes ?? []).filter((f) => f.status === "rejected").map((f) => f.title),
     noFixTriedBecause: repo.fixer?.blocked ?? null,
@@ -95,13 +95,33 @@ export async function writeNote(repo: RepoNight, provider: ModelProvider): Promi
   }
 }
 
+/** The ledger of one pass of the night. */
+export interface PassLedger {
+  n: number;
+  store: StepStore;
+  startedAt?: string;
+  finishedAt?: string;
+}
+
 export interface ReportSource {
   date: string;
   repos: string[];
-  store: StepStore;
+  /** Every pass of the night so far, oldest first. The report covers them all. */
+  passes: PassLedger[];
   /** runs/<date>: holds log.jsonl and receives the report. */
   outDir: string;
   allowPush: boolean;
+}
+
+async function readPasses(source: ReportSource, fresh?: RepoNight): Promise<PassNight[]> {
+  const passes: PassNight[] = [];
+  for (const { n, store, startedAt, finishedAt } of source.passes) {
+    const records = await store.list();
+    passes.push({ n, startedAt, finishedAt, repos: source.repos.map((name) => repoNight(name, records)) });
+  }
+  const current = passes.at(-1);
+  if (fresh && current) current.repos = current.repos.map((repo) => (repo.repo === fresh.repo ? fresh : repo));
+  return passes;
 }
 
 function replaceFile(path: string, text: string): void {
@@ -114,11 +134,12 @@ function replaceFile(path: string, text: string): void {
  * failed, so a bad night still gets a report.
  */
 export async function writeMorningReport(source: ReportSource, finished: boolean, fresh?: RepoNight): Promise<string> {
-  const records = await source.store.list();
+  const passes = await readPasses(source, fresh);
   const night: Night = {
     date: source.date,
     finished,
-    repos: source.repos.map((name) => (fresh?.repo === name ? fresh : repoNight(name, records))),
+    repos: source.repos.map((name) => latestRepoNight(name, passes)),
+    passes,
     log: readLog(join(source.outDir, "log.jsonl")),
   };
   const page = buildReport(night);

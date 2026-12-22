@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { tail } from "./exec.ts";
 import type { RunCommand } from "./exec.ts";
@@ -12,6 +12,26 @@ export interface PackageJson {
 export function readPackageJson(dir: string): PackageJson | undefined {
   const path = join(dir, "package.json");
   return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as PackageJson) : undefined;
+}
+
+/**
+ * The folders that hold a package.json, relative to `dir`: the root and up to `maxDepth` levels below it.
+ * node_modules and hidden folders are skipped. With no package.json anywhere, the root alone is returned,
+ * so the checks can say so.
+ */
+export function packageFolders(dir: string, maxDepth = 2): string[] {
+  const found: string[] = [];
+  const walk = (rel: string, depth: number) => {
+    if (existsSync(join(dir, rel, "package.json"))) found.push(rel);
+    if (depth >= maxDepth) return;
+    const entries = readdirSync(join(dir, rel), { withFileTypes: true });
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      if (!entry.isDirectory() || entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+      walk(rel === "." ? entry.name : `${rel}/${entry.name}`, depth + 1);
+    }
+  };
+  walk(".", 0);
+  return found.length > 0 ? found : ["."];
 }
 
 /** Install dependencies without touching the lockfile, so the checks see what the repo really uses. */

@@ -1,3 +1,10 @@
+import type { RunOutput } from "@future-agi/omega-core";
+
+/** The output of an Omega run whose work happened in code: just its JSON content, no messages. */
+export function codeRunOutput(id: string, agentId: string, content: string, sessionId = id, traceId = id): RunOutput {
+  return { id, agentId, sessionId, traceId, content, messages: [], toolResults: [], learningItems: [], memoriesWritten: [] };
+}
+
 /**
  * The Omega packages the crew will run on. Only the three npm packages from the
  * @future-agi scope are used. This loads them and reports what each exports, so the

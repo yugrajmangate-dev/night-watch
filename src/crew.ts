@@ -1,5 +1,6 @@
 import { CrewTaskError, OmegaApp, agent, defineCrew } from "@future-agi/omega-core";
 import type { Crew, RunOutput } from "@future-agi/omega-core";
+import { codeRunOutput } from "./omega.ts";
 import type { Json } from "./types.ts";
 
 const DUTIES: Record<string, { name: string; duty: string; expected: string }> = {
@@ -29,18 +30,7 @@ class DurableCrewApp extends OmegaApp {
 
   override async run(agentId: string): Promise<RunOutput> {
     const receipt = await this.runStage(agentId);
-    const id = `crew:${agentId}:${Date.now()}`;
-    return {
-      id,
-      agentId,
-      sessionId: id,
-      traceId: id,
-      content: JSON.stringify(receipt),
-      messages: [],
-      toolResults: [],
-      learningItems: [],
-      memoriesWritten: [],
-    };
+    return codeRunOutput(`crew:${agentId}:${Date.now()}`, agentId, JSON.stringify(receipt));
   }
 }
 

@@ -11,8 +11,11 @@
 - Real passes on apptrack and attest with live Gemini: 4 dependency patches for attest, tests passing, nothing pushed.
 - Known gap: apptrack's packages are in `client/` and `server/`, which the npm checks do not look at yet.
 
+## 2026-12-22
+- Step 4 done: night loop (`npm run night`, pass every PASS_EVERY_MIN until NIGHT_END, Omega interval schedule), one ledger per pass (pass id `<date>#<n>`), restart resumes the cut pass; npm checks per package folder (depth 2); one morning report per night with an "Across the night" section; heartbeat every minute; GitHub Actions test workflow; README; duplicated RunOutput builder and `message()` helpers merged. 75/75 tests, SIGKILL tests for one pass and for pass 2 of a night.
+
 ## Next
-1. Let the npm checks look in subfolders, so apptrack is really checked. Then prompt 4 on Dec 22 evening.
+1. Done (Dec 22): npm checks look in subfolders.
 2. Public GitHub repo (MIT) + SonarQube Cloud import (user signs in with GitHub).
 3. Dec 22 ~10 PM: start the night run (6+ h). Dec 23 7 PM: pull-the-plug test, video, submit.
 

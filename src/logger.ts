@@ -1,6 +1,6 @@
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { LogEntry } from "./types.ts";
+import type { Json, LogEntry } from "./types.ts";
 
 /** Local calendar date, YYYY-MM-DD. */
 export function localDate(d: Date): string {
@@ -19,15 +19,22 @@ export function runDir(runsRoot: string, date: string): string {
 export class RunLogger {
   readonly path: string;
   private readonly now: () => Date;
+  private readonly fields: Record<string, Json>;
 
-  constructor(path: string, now: () => Date = () => new Date()) {
+  constructor(path: string, now: () => Date = () => new Date(), fields: Record<string, Json> = {}) {
     this.path = path;
     this.now = now;
+    this.fields = fields;
     mkdirSync(dirname(path), { recursive: true });
   }
 
+  /** A logger for the same file that adds `fields` to every line, such as the pass number. */
+  with(fields: Record<string, Json>): RunLogger {
+    return new RunLogger(this.path, this.now, { ...this.fields, ...fields });
+  }
+
   log(entry: LogEntry): void {
-    const line = JSON.stringify({ ts: this.now().toISOString(), ...entry });
+    const line = JSON.stringify({ ts: this.now().toISOString(), ...this.fields, ...entry });
     appendFileSync(this.path, `${line}\n`);
   }
 

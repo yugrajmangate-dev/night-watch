@@ -1,5 +1,6 @@
 import { DurableRunController, DurableRunWorker, OmegaRuntime, agent } from "@future-agi/omega-core";
 import type { AgentSpec, RunInput, RunOutput } from "@future-agi/omega-core";
+import { codeRunOutput } from "./omega.ts";
 import { stepKey, stepOf } from "./step-store.ts";
 import type { StepStore } from "./step-store.ts";
 import type { Json, StepId, StepRecord } from "./types.ts";
@@ -32,17 +33,7 @@ class StepRuntime extends OmegaRuntime {
     if (!step) throw new Error("durable run does not name a repo and stage");
     const result = await this.execute(step);
     const id = `${stepKey(step)}:${Date.now()}`;
-    return {
-      id,
-      agentId: spec.id,
-      sessionId: input.sessionId ?? id,
-      traceId: input.traceId ?? id,
-      content: JSON.stringify(result ?? null),
-      messages: [],
-      toolResults: [],
-      learningItems: [],
-      memoriesWritten: [],
-    };
+    return codeRunOutput(id, spec.id, JSON.stringify(result ?? null), input.sessionId ?? id);
   }
 }
 

@@ -1,12 +1,14 @@
+import { join } from "node:path";
 import { agent, createOmega, structuredOutput, tool } from "@future-agi/omega-core";
 import type { ModelProvider } from "@future-agi/omega-core";
+import { message } from "./errors.ts";
 import { runCommand } from "./tools/exec.ts";
 import type { RunCommand } from "./tools/exec.ts";
 import { repoDir, syncRepo } from "./tools/git.ts";
-import { checkAudit, checkOutdated, checkTests, installDeps } from "./tools/npm.ts";
+import { checkAudit, checkOutdated, checkTests, installDeps, packageFolders } from "./tools/npm.ts";
 import { checkDocsDrift, checkLinks } from "./tools/readme.ts";
-import { CHECKS, SEVERITIES, notRun } from "./tools/result.ts";
-import type { CheckName, CheckResult, Issue, Severity } from "./tools/result.ts";
+import { CHECKS, SEVERITIES, combine, inFolder, notRun } from "./tools/result.ts";
+import type { CheckName, CheckResult, FolderResult, Issue, Severity } from "./tools/result.ts";
 import type { Json, RepoConfig } from "./types.ts";
 
 /** Issues of one check shown to the model. The rest keep their rule-based severity. */
@@ -26,7 +28,7 @@ export interface ScoutReport {
   agentError: string | null;
   /** The checks the agent called itself; code ran any it left out. */
   calledByAgent: CheckName[];
-  checks: { check: CheckName; status: CheckResult["status"]; summary: string }[];
+  checks: { check: CheckName; status: CheckResult["status"]; summary: string; folders?: FolderResult[] }[];
   findings: Finding[];
 }
 
@@ -38,9 +40,6 @@ export interface ScoutOptions {
   fetchFn?: typeof fetch;
 }
 
-function message(err: unknown): string {
-  return err instanceof Error ? err.message : String(err);
-}
 
 /**
  * The six checks for one repo. Each runs at most once and the result is kept, whoever asks first. They run
@@ -49,7 +48,7 @@ function message(err: unknown): string {
 export class RepoChecks {
   private readonly results = new Map<CheckName, Promise<CheckResult>>();
   private queue: Promise<unknown> = Promise.resolve();
-  private install: Promise<void> | undefined;
+  private readonly installs = new Map<string, Promise<void>>();
   private readonly opts: ScoutOptions;
   private readonly run: RunCommand;
   private readonly dir: string;
@@ -83,13 +82,11 @@ export class RepoChecks {
   private async inspect(check: Exclude<CheckName, "sync">): Promise<CheckResult> {
     switch (check) {
       case "outdated":
-        await this.installOnce();
-        return checkOutdated(this.dir, this.run);
+        return this.perFolder(check, true, (dir) => checkOutdated(dir, this.run));
       case "audit":
-        return checkAudit(this.dir, this.run);
+        return this.perFolder(check, false, (dir) => checkAudit(dir, this.run));
       case "tests":
-        await this.installOnce();
-        return checkTests(this.dir, this.run);
+        return this.perFolder(check, true, (dir) => checkTests(dir, this.run));
       case "links":
         return checkLinks(this.dir, this.opts.fetchFn);
       case "docs_drift":
@@ -97,9 +94,33 @@ export class RepoChecks {
     }
   }
 
-  private installOnce(): Promise<void> {
-    this.install ??= installDeps(this.dir, this.run);
-    return this.install;
+  /** Run an npm check in every package folder on its own; a folder that fails does not hide the others. */
+  private async perFolder(
+    check: CheckName,
+    install: boolean,
+    inspect: (dir: string) => Promise<CheckResult>,
+  ): Promise<CheckResult> {
+    const parts: { folder: string; result: CheckResult }[] = [];
+    for (const folder of packageFolders(this.dir)) {
+      const dir = join(this.dir, folder);
+      let result: CheckResult;
+      try {
+        if (install) await this.installOnce(folder, dir);
+        result = await inspect(dir);
+      } catch (err) {
+        result = notRun(check, "error", message(err));
+      }
+      parts.push({ folder, result: inFolder(result, folder) });
+    }
+    return combine(check, parts);
+  }
+
+  private installOnce(folder: string, dir: string): Promise<void> {
+    const known = this.installs.get(folder);
+    if (known) return known;
+    const install = installDeps(dir, this.run);
+    this.installs.set(folder, install);
+    return install;
   }
 }
 
@@ -241,7 +262,7 @@ export async function runScout(opts: ScoutOptions): Promise<ScoutReport> {
     model: provider.id,
     agentError,
     calledByAgent: CHECKS.filter((check) => called.has(check)),
-    checks: results.map(({ check, status, summary }) => ({ check, status, summary })),
+    checks: results.map(({ check, status, summary, folders }) => ({ check, status, summary, ...(folders ? { folders } : {}) })),
     findings: toFindings(results, verdicts),
   };
 }

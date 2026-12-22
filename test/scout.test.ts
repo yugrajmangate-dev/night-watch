@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import type { ModelProvider } from "@future-agi/omega-core";
 import { DEFAULT_MAX_CALLS, DEFAULT_MODEL, ModelBudget, createNightModel, guardModel, modelSettings } from "../src/model.ts";
 import type { RetryNotice } from "../src/model.ts";
@@ -182,6 +182,30 @@ test("a check that cannot run is reported as an error, not as clean", async () =
   assert.equal(status.outdated, "error");
   assert.equal(status.tests, "error");
   assert.equal(status.audit, "issues");
+});
+
+test("npm checks run in each package folder below the root and are reported per folder", async () => {
+  const t = setup();
+  const dir = join(t.workspace, "sample");
+  mkdirSync(join(dir, "server"));
+  for (const file of ["package.json", "package-lock.json"]) renameSync(join(dir, file), join(dir, "server", file));
+  mkdirSync(join(dir, "client"));
+  writeFileSync(join(dir, "client", "package.json"), JSON.stringify({ scripts: { dev: "vite" } }));
+  const npm: string[] = [];
+  const run: RunCommand = async (file, args, opts) => {
+    if (file === "npm") npm.push(`${relative(dir, opts.cwd)} ${args[0]}`);
+    return t.run(file, args, opts);
+  };
+  const report = await runScout({ ...t, run, provider: scripted([answer([])]).provider });
+
+  const folders = (check: string) => report.checks.find((c) => c.check === check)?.folders?.map((f) => [f.folder, f.status]);
+  assert.deepEqual(folders("tests"), [["client", "issues"], ["server", "issues"]]);
+  assert.deepEqual(folders("audit"), [["client", "skipped"], ["server", "issues"]]);
+  const ids = report.findings.map((f) => f.id);
+  assert.ok(ids.includes("tests:server/failing") && ids.includes("tests:client/missing"));
+  assert.ok(ids.includes("audit:server/left-pad"));
+  assert.ok(npm.includes("server ci") && npm.includes("client install") && npm.includes("server test"));
+  assert.ok(!npm.some((line) => line.startsWith(" ")), "nothing runs in the root, which has no package.json");
 });
 
 test("the Scout stage writes findings JSON, logs a summary and keeps the report in the ledger", async (ctx) => {

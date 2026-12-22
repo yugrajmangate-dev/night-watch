@@ -16,12 +16,29 @@ export interface RepoNight {
 
 type TimedEntry = LogEntry & { ts: string };
 
+/** One pass of the night: every repo as that pass's own ledger left it. */
+export interface PassNight {
+  n: number;
+  startedAt?: string;
+  finishedAt?: string;
+  repos: RepoNight[];
+}
+
 export interface Night {
   date: string;
   /** False while the pass is still going, for a report written by the Reporter step itself. */
   finished: boolean;
+  /** Each repo as its latest checked pass left it. */
   repos: RepoNight[];
+  /** Every pass so far, oldest first. */
+  passes?: PassNight[];
   log: TimedEntry[];
+}
+
+/** A repo as the newest pass that checked it left it, so an unfinished last pass does not blank the report. */
+export function latestRepoNight(repo: string, passes: PassNight[]): RepoNight {
+  const all = passes.map((p) => p.repos.find((r) => r.repo === repo)).filter((r): r is RepoNight => r !== undefined);
+  return all.findLast((r) => r.scout !== undefined) ?? all.at(-1) ?? repoNight(repo, []);
 }
 
 export function readLog(path: string): TimedEntry[] {
