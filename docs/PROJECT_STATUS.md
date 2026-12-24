@@ -32,3 +32,4 @@
 - The night run was not 6 consecutive hours: at 19:09 the lid was closed on battery (pmset: "Clamshell Sleep", 65%). No log lines 19:09-22:11, then only 15-minute dark wakes. The later test timeouts and attest's `npm ci` failure in that morning report come from the sleep, not from the repos.
 - runs/2026-12-22/ is kept locally, not committed. The repo stays as a portfolio project.
 - Dec 24: morning reports deployed as a static page: https://night-watch-reports.vercel.app (Vercel project night-watch-reports; files built from runs/<date>/morning-report.html). Dec 22 run log committed.
+- Dec 24: sent an apology mail to contact@wemakedevs.org (deadline missed; repo + Vercel link; said honestly that SonarQube, the video and 6 hours in a row were missing).
