@@ -2,6 +2,8 @@
 
 A small crew of agents that looks after your repos overnight and leaves an honest morning report.
 
+Morning reports from real runs: <https://night-watch-reports.vercel.app>
+
 Small repos go stale quietly: dependencies fall behind, a test starts failing, README links die, the docs
 stop matching the code. Night Watch checks every repo in `watch.json` again and again through the night,
 fixes the small safe things on a throwaway branch, keeps a fix only when the repo's own tests pass, and in

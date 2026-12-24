@@ -1,0 +1,454 @@
+{"ts":"2026-12-22T10:14:07.801Z","event":"start","pid":64472,"date":"2026-12-22","repos":2,"nightEnd":"2026-12-22T18:00:00.000Z","passEveryMin":30,"passesSoFar":0,"resumedDoneSteps":0}
+{"ts":"2026-12-22T10:14:07.868Z","event":"omega_loaded","exports":{"omega-core":6716,"omega-sdk":34,"omega-memory":1469}}
+{"ts":"2026-12-22T10:14:07.870Z","event":"pass_start","pass":1,"passId":"2026-12-22#1","resumed":false}
+{"ts":"2026-12-22T10:14:07.885Z","pass":1,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T10:15:01.794Z","pass":1,"event":"scout_report","repo":"apptrack","findings":5,"agentError":null,"modelCallsTonight":3,"modelCallLimit":200}
+{"ts":"2026-12-22T10:15:01.795Z","pass":1,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":53909}
+{"ts":"2026-12-22T10:15:01.808Z","pass":1,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T10:15:02.408Z","pass":1,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T10:15:02.429Z","pass":1,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":3}
+{"ts":"2026-12-22T10:15:02.429Z","pass":1,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":621}
+{"ts":"2026-12-22T10:15:02.435Z","pass":1,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T10:15:03.306Z","pass":1,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":4}
+{"ts":"2026-12-22T10:15:03.325Z","pass":1,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":890}
+{"ts":"2026-12-22T10:15:03.338Z","pass":1,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T10:15:07.802Z","event":"heartbeat","pid":64472,"pass":1,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T10:15:44.091Z","pass":1,"event":"scout_report","repo":"attest","findings":24,"agentError":null,"modelCallsTonight":7,"modelCallLimit":200}
+{"ts":"2026-12-22T10:15:44.091Z","pass":1,"event":"step_finish","repo":"attest","stage":"scout","durationMs":40752}
+{"ts":"2026-12-22T10:15:44.108Z","pass":1,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T10:16:07.803Z","event":"heartbeat","pid":64472,"pass":1,"currentStep":"attest:fixer","nextPassAt":null}
+{"ts":"2026-12-22T10:16:17.517Z","pass":1,"event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-22T10:16:21.835Z","pass":1,"event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-22T10:16:24.579Z","pass":1,"event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-22T10:16:26.888Z","pass":1,"event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-22T10:16:45.188Z","pass":1,"event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":9}
+{"ts":"2026-12-22T10:16:45.188Z","pass":1,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":61080}
+{"ts":"2026-12-22T10:16:45.201Z","pass":1,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T10:16:46.021Z","pass":1,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":10}
+{"ts":"2026-12-22T10:16:46.030Z","pass":1,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":829}
+{"ts":"2026-12-22T10:16:46.035Z","event":"pass_finish","pass":1,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T10:16:46.040Z","event":"pass_wait","until":"2026-12-22T10:44:07.869Z","nextPass":2}
+{"ts":"2026-12-22T10:17:07.806Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:18:07.808Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:19:07.807Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:20:07.810Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:21:07.811Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:22:07.814Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:23:07.819Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:24:07.819Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:25:07.818Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:26:07.819Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:27:07.820Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:28:07.822Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:29:07.824Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:30:07.827Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:31:07.828Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:32:07.831Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:33:07.831Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:34:07.833Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:35:07.841Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:36:07.847Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:37:07.848Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:38:07.850Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:39:07.852Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:40:07.854Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:41:07.856Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:42:07.858Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:43:07.860Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:44:07.861Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T10:44:07.869Z"}
+{"ts":"2026-12-22T10:44:07.881Z","event":"pass_start","pass":2,"passId":"2026-12-22#2","resumed":false}
+{"ts":"2026-12-22T10:44:07.916Z","pass":2,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T10:44:30.135Z","pass":2,"event":"scout_report","repo":"apptrack","findings":6,"agentError":null,"modelCallsTonight":13,"modelCallLimit":200}
+{"ts":"2026-12-22T10:44:30.135Z","pass":2,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":22219}
+{"ts":"2026-12-22T10:44:30.159Z","pass":2,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T10:44:30.740Z","pass":2,"event":"fix","repo":"apptrack","id":"outdated:client/@vitejs/plugin-react","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T10:44:30.740Z","pass":2,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T10:44:30.772Z","pass":2,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":13}
+{"ts":"2026-12-22T10:44:30.772Z","pass":2,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":612}
+{"ts":"2026-12-22T10:44:30.780Z","pass":2,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T10:44:31.570Z","pass":2,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":14}
+{"ts":"2026-12-22T10:44:31.582Z","pass":2,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":802}
+{"ts":"2026-12-22T10:44:31.597Z","pass":2,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T10:45:07.863Z","event":"heartbeat","pid":64472,"pass":2,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T10:45:21.724Z","pass":2,"event":"scout_report","repo":"attest","findings":24,"agentError":null,"modelCallsTonight":17,"modelCallLimit":200}
+{"ts":"2026-12-22T10:45:21.725Z","pass":2,"event":"step_finish","repo":"attest","stage":"scout","durationMs":50128}
+{"ts":"2026-12-22T10:45:21.741Z","pass":2,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T10:45:52.299Z","pass":2,"event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-22T10:45:56.047Z","pass":2,"event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-22T10:45:58.672Z","pass":2,"event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-22T10:46:00.974Z","pass":2,"event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-22T10:46:02.635Z","pass":2,"event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":19}
+{"ts":"2026-12-22T10:46:02.635Z","pass":2,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":40894}
+{"ts":"2026-12-22T10:46:02.643Z","pass":2,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T10:46:03.273Z","pass":2,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":20}
+{"ts":"2026-12-22T10:46:03.278Z","pass":2,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":635}
+{"ts":"2026-12-22T10:46:03.282Z","event":"pass_finish","pass":2,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T10:46:03.286Z","event":"pass_wait","until":"2026-12-22T11:14:07.877Z","nextPass":3}
+{"ts":"2026-12-22T10:46:07.865Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:47:07.866Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:48:07.868Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:49:07.870Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:50:07.870Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:51:07.881Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:52:07.887Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:53:07.889Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:54:07.891Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:55:07.893Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:56:07.894Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:57:07.897Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:58:07.899Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T10:59:07.901Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:00:07.903Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:01:07.904Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:02:07.905Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:03:07.907Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:04:07.909Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:05:07.909Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:06:07.911Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:07:07.918Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:08:07.922Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:09:07.924Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:10:07.926Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:11:07.928Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:12:07.930Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:13:07.933Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:14:07.877Z"}
+{"ts":"2026-12-22T11:14:07.903Z","event":"pass_start","pass":3,"passId":"2026-12-22#3","resumed":false}
+{"ts":"2026-12-22T11:14:07.920Z","pass":3,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T11:14:07.934Z","event":"heartbeat","pid":64472,"pass":3,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T11:14:29.119Z","pass":3,"event":"scout_report","repo":"apptrack","findings":6,"agentError":null,"modelCallsTonight":23,"modelCallLimit":200}
+{"ts":"2026-12-22T11:14:29.119Z","pass":3,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":21199}
+{"ts":"2026-12-22T11:14:29.133Z","pass":3,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T11:14:29.737Z","pass":3,"event":"fix","repo":"apptrack","id":"outdated:client/@vitejs/plugin-react","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T11:14:29.737Z","pass":3,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T11:14:29.757Z","pass":3,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":23}
+{"ts":"2026-12-22T11:14:29.757Z","pass":3,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":623}
+{"ts":"2026-12-22T11:14:29.763Z","pass":3,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T11:14:31.135Z","pass":3,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":24}
+{"ts":"2026-12-22T11:14:31.143Z","pass":3,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":1380}
+{"ts":"2026-12-22T11:14:31.155Z","pass":3,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T11:15:07.934Z","event":"heartbeat","pid":64472,"pass":3,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T11:15:28.329Z","pass":3,"event":"scout_report","repo":"attest","findings":24,"agentError":null,"modelCallsTonight":27,"modelCallLimit":200}
+{"ts":"2026-12-22T11:15:28.329Z","pass":3,"event":"step_finish","repo":"attest","stage":"scout","durationMs":57174}
+{"ts":"2026-12-22T11:15:28.355Z","pass":3,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T11:15:59.016Z","pass":3,"event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-22T11:16:03.055Z","pass":3,"event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-22T11:16:05.871Z","pass":3,"event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-22T11:16:07.936Z","event":"heartbeat","pid":64472,"pass":3,"currentStep":"attest:fixer","nextPassAt":null}
+{"ts":"2026-12-22T11:16:08.043Z","pass":3,"event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-22T11:16:09.757Z","pass":3,"event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":29}
+{"ts":"2026-12-22T11:16:09.757Z","pass":3,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":41402}
+{"ts":"2026-12-22T11:16:09.765Z","pass":3,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T11:16:10.609Z","pass":3,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":30}
+{"ts":"2026-12-22T11:16:10.618Z","pass":3,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":853}
+{"ts":"2026-12-22T11:16:10.623Z","event":"pass_finish","pass":3,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T11:16:10.629Z","event":"pass_wait","until":"2026-12-22T11:44:07.898Z","nextPass":4}
+{"ts":"2026-12-22T11:17:07.939Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:18:07.941Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:19:07.943Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:20:07.946Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:21:07.946Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:22:07.947Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:23:07.941Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:24:07.938Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:25:07.940Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:26:07.942Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:27:07.944Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:28:07.946Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:29:07.948Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:30:07.950Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:31:07.952Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:32:07.953Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:33:07.955Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:34:07.955Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:35:07.958Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:36:07.960Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:37:07.961Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:38:07.963Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:39:07.950Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:40:07.945Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:41:07.946Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:42:07.947Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:43:07.947Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T11:44:07.898Z"}
+{"ts":"2026-12-22T11:44:07.864Z","event":"pass_wait","until":"2026-12-22T11:44:07.898Z","nextPass":4}
+{"ts":"2026-12-22T11:44:07.904Z","event":"pass_start","pass":4,"passId":"2026-12-22#4","resumed":false}
+{"ts":"2026-12-22T11:44:07.924Z","pass":4,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T11:44:07.948Z","event":"heartbeat","pid":64472,"pass":4,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T11:44:29.714Z","pass":4,"event":"scout_report","repo":"apptrack","findings":6,"agentError":null,"modelCallsTonight":33,"modelCallLimit":200}
+{"ts":"2026-12-22T11:44:29.714Z","pass":4,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":21790}
+{"ts":"2026-12-22T11:44:29.724Z","pass":4,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T11:44:30.350Z","pass":4,"event":"fix","repo":"apptrack","id":"outdated:client/@vitejs/plugin-react","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T11:44:30.350Z","pass":4,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T11:44:30.374Z","pass":4,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":33}
+{"ts":"2026-12-22T11:44:30.374Z","pass":4,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":650}
+{"ts":"2026-12-22T11:44:30.380Z","pass":4,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T11:44:44.291Z","pass":4,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":34}
+{"ts":"2026-12-22T11:44:44.302Z","pass":4,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":13922}
+{"ts":"2026-12-22T11:44:44.314Z","pass":4,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T11:45:07.949Z","event":"heartbeat","pid":64472,"pass":4,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T11:46:07.950Z","event":"heartbeat","pid":64472,"pass":4,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T11:46:26.522Z","pass":4,"event":"scout_report","repo":"attest","findings":24,"agentError":null,"modelCallsTonight":38,"modelCallLimit":200}
+{"ts":"2026-12-22T11:46:26.522Z","pass":4,"event":"step_finish","repo":"attest","stage":"scout","durationMs":102208}
+{"ts":"2026-12-22T11:46:26.537Z","pass":4,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T11:46:59.693Z","pass":4,"event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-22T11:47:04.666Z","pass":4,"event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-22T11:47:07.681Z","pass":4,"event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-22T11:47:07.951Z","event":"heartbeat","pid":64472,"pass":4,"currentStep":"attest:fixer","nextPassAt":null}
+{"ts":"2026-12-22T11:47:10.018Z","pass":4,"event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-22T11:47:11.899Z","pass":4,"event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":40}
+{"ts":"2026-12-22T11:47:11.899Z","pass":4,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":45362}
+{"ts":"2026-12-22T11:47:11.907Z","pass":4,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T11:47:12.730Z","pass":4,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":41}
+{"ts":"2026-12-22T11:47:12.739Z","pass":4,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":832}
+{"ts":"2026-12-22T11:47:12.743Z","event":"pass_finish","pass":4,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T11:47:12.747Z","event":"pass_wait","until":"2026-12-22T12:14:07.901Z","nextPass":5}
+{"ts":"2026-12-22T11:48:07.953Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:49:07.954Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:50:07.955Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:51:07.958Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:52:07.960Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:53:07.962Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:54:07.962Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:55:07.974Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:56:07.981Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:57:07.983Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:58:07.985Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T11:59:07.987Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:00:07.989Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:01:07.991Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:02:07.992Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:03:07.993Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:04:07.995Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:05:07.997Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:06:07.999Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:07:08.000Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:08:08.002Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:09:08.002Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:10:08.002Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:11:08.012Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:12:08.016Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:13:08.018Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:14:07.901Z"}
+{"ts":"2026-12-22T12:14:07.936Z","event":"pass_start","pass":5,"passId":"2026-12-22#5","resumed":false}
+{"ts":"2026-12-22T12:14:07.954Z","pass":5,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T12:14:08.020Z","event":"heartbeat","pid":64472,"pass":5,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T12:14:15.554Z","pass":5,"event":"model_retry","repo":"apptrack","attempt":1,"delayMs":1697,"status":503}
+{"ts":"2026-12-22T12:15:08.023Z","event":"heartbeat","pid":64472,"pass":5,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T12:15:24.566Z","pass":5,"event":"scout_report","repo":"apptrack","findings":6,"agentError":null,"modelCallsTonight":45,"modelCallLimit":200}
+{"ts":"2026-12-22T12:15:24.567Z","pass":5,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":76613}
+{"ts":"2026-12-22T12:15:24.579Z","pass":5,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T12:15:25.359Z","pass":5,"event":"fix","repo":"apptrack","id":"outdated:client/@vitejs/plugin-react","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T12:15:25.359Z","pass":5,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T12:15:25.382Z","pass":5,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":45}
+{"ts":"2026-12-22T12:15:25.383Z","pass":5,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":804}
+{"ts":"2026-12-22T12:15:25.390Z","pass":5,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T12:15:30.914Z","pass":5,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":46}
+{"ts":"2026-12-22T12:15:30.927Z","pass":5,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":5537}
+{"ts":"2026-12-22T12:15:30.937Z","pass":5,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T12:15:37.770Z","pass":5,"event":"model_retry","repo":"attest","attempt":1,"delayMs":323,"status":503}
+{"ts":"2026-12-22T12:16:08.023Z","event":"heartbeat","pid":64472,"pass":5,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T12:16:31.004Z","pass":5,"event":"scout_report","repo":"attest","findings":24,"agentError":null,"modelCallsTonight":50,"modelCallLimit":200}
+{"ts":"2026-12-22T12:16:31.005Z","pass":5,"event":"step_finish","repo":"attest","stage":"scout","durationMs":60068}
+{"ts":"2026-12-22T12:16:31.023Z","pass":5,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T12:17:01.894Z","pass":5,"event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-22T12:17:06.578Z","pass":5,"event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-22T12:17:08.023Z","event":"heartbeat","pid":64472,"pass":5,"currentStep":"attest:fixer","nextPassAt":null}
+{"ts":"2026-12-22T12:17:08.654Z","pass":5,"event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-22T12:17:10.859Z","pass":5,"event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-22T12:17:13.314Z","pass":5,"event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":52}
+{"ts":"2026-12-22T12:17:13.314Z","pass":5,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":42290}
+{"ts":"2026-12-22T12:17:13.323Z","pass":5,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T12:17:19.352Z","pass":5,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":53}
+{"ts":"2026-12-22T12:17:19.363Z","pass":5,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":6040}
+{"ts":"2026-12-22T12:17:19.367Z","event":"pass_finish","pass":5,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T12:17:19.374Z","event":"pass_wait","until":"2026-12-22T12:44:07.929Z","nextPass":6}
+{"ts":"2026-12-22T12:18:08.024Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:19:08.026Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:20:08.028Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:21:08.030Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:22:08.032Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:23:08.034Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:24:08.034Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:25:08.035Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:26:08.036Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:27:08.042Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:28:08.046Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:29:08.047Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:30:08.048Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:31:08.051Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:32:08.052Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:33:08.053Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:34:08.055Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:35:08.057Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:36:08.059Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:37:08.059Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:38:08.060Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:39:08.062Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:40:08.062Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:41:08.063Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:42:08.065Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:43:08.069Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T12:44:07.929Z"}
+{"ts":"2026-12-22T12:44:07.952Z","event":"pass_start","pass":6,"passId":"2026-12-22#6","resumed":false}
+{"ts":"2026-12-22T12:44:07.979Z","pass":6,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T12:44:08.071Z","event":"heartbeat","pid":64472,"pass":6,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T12:44:23.338Z","pass":6,"event":"scout_report","repo":"apptrack","findings":6,"agentError":null,"modelCallsTonight":56,"modelCallLimit":200}
+{"ts":"2026-12-22T12:44:23.340Z","pass":6,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":15361}
+{"ts":"2026-12-22T12:44:23.353Z","pass":6,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T12:44:23.961Z","pass":6,"event":"fix","repo":"apptrack","id":"outdated:client/@vitejs/plugin-react","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T12:44:23.961Z","pass":6,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T12:44:23.982Z","pass":6,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":56}
+{"ts":"2026-12-22T12:44:23.982Z","pass":6,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":629}
+{"ts":"2026-12-22T12:44:23.989Z","pass":6,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T12:44:24.996Z","pass":6,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":57}
+{"ts":"2026-12-22T12:44:25.010Z","pass":6,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":1021}
+{"ts":"2026-12-22T12:44:25.020Z","pass":6,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T12:45:08.071Z","event":"heartbeat","pid":64472,"pass":6,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T12:45:09.691Z","pass":6,"event":"scout_report","repo":"attest","findings":24,"agentError":null,"modelCallsTonight":60,"modelCallLimit":200}
+{"ts":"2026-12-22T12:45:09.692Z","pass":6,"event":"step_finish","repo":"attest","stage":"scout","durationMs":44672}
+{"ts":"2026-12-22T12:45:09.709Z","pass":6,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T12:45:41.055Z","pass":6,"event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-22T12:45:44.466Z","pass":6,"event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-22T12:45:46.546Z","pass":6,"event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-22T12:45:48.736Z","pass":6,"event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-22T12:45:53.180Z","pass":6,"event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":62}
+{"ts":"2026-12-22T12:45:53.180Z","pass":6,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":43471}
+{"ts":"2026-12-22T12:45:53.188Z","pass":6,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T12:45:55.194Z","pass":6,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":63}
+{"ts":"2026-12-22T12:45:55.208Z","pass":6,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":2020}
+{"ts":"2026-12-22T12:45:55.212Z","event":"pass_finish","pass":6,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T12:45:55.219Z","event":"pass_wait","until":"2026-12-22T13:14:07.948Z","nextPass":7}
+{"ts":"2026-12-22T12:46:08.073Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:47:08.075Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:48:08.075Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:49:08.077Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:50:08.080Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:51:08.081Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:52:08.084Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:53:08.086Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:54:08.086Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:55:08.087Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:56:08.091Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:57:08.093Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:58:08.096Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T12:59:08.098Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:00:08.099Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:01:08.102Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:02:08.104Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:03:08.104Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:04:08.106Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:05:08.108Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:06:08.108Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:07:08.110Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:08:08.113Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:09:08.114Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:10:08.115Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:11:08.118Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:12:08.119Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:13:08.120Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:14:07.948Z"}
+{"ts":"2026-12-22T13:14:07.971Z","event":"pass_start","pass":7,"passId":"2026-12-22#7","resumed":false}
+{"ts":"2026-12-22T13:14:08.004Z","pass":7,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T13:14:08.121Z","event":"heartbeat","pid":64472,"pass":7,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T13:14:20.050Z","pass":7,"event":"scout_report","repo":"apptrack","findings":6,"agentError":null,"modelCallsTonight":66,"modelCallLimit":200}
+{"ts":"2026-12-22T13:14:20.050Z","pass":7,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":12046}
+{"ts":"2026-12-22T13:14:20.067Z","pass":7,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T13:14:20.755Z","pass":7,"event":"fix","repo":"apptrack","id":"outdated:client/@vitejs/plugin-react","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T13:14:20.756Z","pass":7,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T13:14:20.777Z","pass":7,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":66}
+{"ts":"2026-12-22T13:14:20.778Z","pass":7,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":711}
+{"ts":"2026-12-22T13:14:20.784Z","pass":7,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T13:14:21.631Z","pass":7,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":67}
+{"ts":"2026-12-22T13:14:21.650Z","pass":7,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":866}
+{"ts":"2026-12-22T13:14:21.664Z","pass":7,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T13:15:07.446Z","pass":7,"event":"scout_report","repo":"attest","findings":24,"agentError":null,"modelCallsTonight":70,"modelCallLimit":200}
+{"ts":"2026-12-22T13:15:07.447Z","pass":7,"event":"step_finish","repo":"attest","stage":"scout","durationMs":45783}
+{"ts":"2026-12-22T13:15:07.464Z","pass":7,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T13:15:08.118Z","event":"heartbeat","pid":64472,"pass":7,"currentStep":"attest:fixer","nextPassAt":null}
+{"ts":"2026-12-22T13:15:39.967Z","pass":7,"event":"fix","repo":"attest","id":"outdated:@types/react","status":"kept","detail":"@types/react 18.3.32 → 18.3.33"}
+{"ts":"2026-12-22T13:15:44.348Z","pass":7,"event":"fix","repo":"attest","id":"outdated:@forge/api","status":"kept","detail":"@forge/api 8.5.1 → 8.6.1"}
+{"ts":"2026-12-22T13:15:47.167Z","pass":7,"event":"fix","repo":"attest","id":"outdated:@forge/bridge","status":"kept","detail":"@forge/bridge 7.4.0 → 7.5.1"}
+{"ts":"2026-12-22T13:15:49.384Z","pass":7,"event":"fix","repo":"attest","id":"outdated:@forge/react","status":"kept","detail":"@forge/react 12.6.0 → 12.6.2"}
+{"ts":"2026-12-22T13:15:51.450Z","pass":7,"event":"fixer_report","repo":"attest","kept":4,"tried":4,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":72}
+{"ts":"2026-12-22T13:15:51.450Z","pass":7,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":43986}
+{"ts":"2026-12-22T13:15:51.458Z","pass":7,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T13:15:53.278Z","pass":7,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":73}
+{"ts":"2026-12-22T13:15:53.292Z","pass":7,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":1834}
+{"ts":"2026-12-22T13:15:53.297Z","event":"pass_finish","pass":7,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T13:15:53.304Z","event":"pass_wait","until":"2026-12-22T13:44:07.965Z","nextPass":8}
+{"ts":"2026-12-22T13:16:08.117Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:17:08.118Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:18:08.119Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:19:08.121Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:20:08.123Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:21:08.124Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:22:08.127Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:23:08.129Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:24:08.131Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:25:08.133Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:26:08.135Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:27:08.137Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:28:08.138Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:29:08.138Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:30:08.140Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:31:08.127Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:32:08.121Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:33:08.121Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:34:08.121Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:35:08.123Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:36:08.124Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:37:08.126Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:38:08.129Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T13:39:08.129Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T16:41:46.982Z","event":"heartbeat","pid":64472,"pass":null,"currentStep":null,"nextPassAt":"2026-12-22T13:44:07.965Z"}
+{"ts":"2026-12-22T16:41:46.986Z","event":"pass_start","pass":8,"passId":"2026-12-22#8","resumed":false}
+{"ts":"2026-12-22T16:41:47.007Z","pass":8,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T16:58:04.903Z","event":"heartbeat","pid":64472,"pass":8,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T16:58:07.247Z","pass":8,"event":"scout_report","repo":"apptrack","findings":6,"agentError":null,"modelCallsTonight":77,"modelCallLimit":200}
+{"ts":"2026-12-22T16:58:07.247Z","pass":8,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":980240}
+{"ts":"2026-12-22T16:58:07.260Z","pass":8,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T16:58:07.908Z","pass":8,"event":"fix","repo":"apptrack","id":"outdated:client/@vitejs/plugin-react","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T16:58:07.908Z","pass":8,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T16:58:07.929Z","pass":8,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":77}
+{"ts":"2026-12-22T16:58:07.929Z","pass":8,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":669}
+{"ts":"2026-12-22T16:58:07.937Z","pass":8,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T17:15:04.620Z","event":"heartbeat","pid":64472,"pass":8,"currentStep":"apptrack:reporter","nextPassAt":null}
+{"ts":"2026-12-22T17:15:08.554Z","pass":8,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":79}
+{"ts":"2026-12-22T17:15:08.571Z","pass":8,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":1020634}
+{"ts":"2026-12-22T17:15:08.582Z","pass":8,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T17:30:24.640Z","event":"heartbeat","pid":64472,"pass":8,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T17:42:40.953Z","event":"heartbeat","pid":64472,"pass":8,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T17:42:49.916Z","pass":8,"event":"scout_report","repo":"attest","findings":18,"agentError":null,"modelCallsTonight":83,"modelCallLimit":200}
+{"ts":"2026-12-22T17:42:49.916Z","pass":8,"event":"step_finish","repo":"attest","stage":"scout","durationMs":1661334}
+{"ts":"2026-12-22T17:42:49.936Z","pass":8,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T17:42:49.938Z","pass":8,"event":"fixer_report","repo":"attest","kept":0,"tried":0,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":83}
+{"ts":"2026-12-22T17:42:49.938Z","pass":8,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":2}
+{"ts":"2026-12-22T17:42:49.968Z","pass":8,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T17:42:51.373Z","pass":8,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":84}
+{"ts":"2026-12-22T17:42:51.390Z","pass":8,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":1421}
+{"ts":"2026-12-22T17:42:51.395Z","event":"pass_finish","pass":8,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T17:42:51.404Z","event":"pass_start","pass":9,"passId":"2026-12-22#9","resumed":false}
+{"ts":"2026-12-22T17:42:51.409Z","pass":9,"event":"step_start","repo":"apptrack","stage":"scout","attempt":1}
+{"ts":"2026-12-22T17:58:46.627Z","event":"heartbeat","pid":64472,"pass":9,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T18:14:03.972Z","event":"heartbeat","pid":64472,"pass":9,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T18:32:04.693Z","event":"heartbeat","pid":64472,"pass":9,"currentStep":"apptrack:scout","nextPassAt":null}
+{"ts":"2026-12-22T18:32:08.415Z","pass":9,"event":"scout_report","repo":"apptrack","findings":7,"agentError":null,"modelCallsTonight":88,"modelCallLimit":200}
+{"ts":"2026-12-22T18:32:08.416Z","pass":9,"event":"step_finish","repo":"apptrack","stage":"scout","durationMs":2957007}
+{"ts":"2026-12-22T18:32:08.430Z","pass":9,"event":"step_start","repo":"apptrack","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T18:32:09.173Z","pass":9,"event":"fix","repo":"apptrack","id":"outdated:client/@vitejs/plugin-react","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T18:32:09.173Z","pass":9,"event":"fix","repo":"apptrack","id":"outdated:client/vite","status":"left","detail":"no passing tests in client to verify a fix with (no test script in package.json)"}
+{"ts":"2026-12-22T18:32:09.198Z","pass":9,"event":"fixer_report","repo":"apptrack","kept":0,"tried":0,"blocked":"no passing tests in client to verify a fix with (no test script in package.json)","agentError":null,"pullRequest":null,"modelCallsTonight":88}
+{"ts":"2026-12-22T18:32:09.198Z","pass":9,"event":"step_finish","repo":"apptrack","stage":"fixer","durationMs":768}
+{"ts":"2026-12-22T18:32:09.205Z","pass":9,"event":"step_start","repo":"apptrack","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T18:43:39.857Z","event":"heartbeat","pid":64472,"pass":9,"currentStep":"apptrack:reporter","nextPassAt":null}
+{"ts":"2026-12-22T18:43:42.256Z","pass":9,"event":"reporter_note","repo":"apptrack","agentError":null,"modelCallsTonight":90}
+{"ts":"2026-12-22T18:43:42.271Z","pass":9,"event":"step_finish","repo":"apptrack","stage":"reporter","durationMs":693066}
+{"ts":"2026-12-22T18:43:42.286Z","pass":9,"event":"step_start","repo":"attest","stage":"scout","attempt":1}
+{"ts":"2026-12-22T18:59:52.775Z","event":"heartbeat","pid":64472,"pass":9,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T19:17:37.547Z","event":"heartbeat","pid":64472,"pass":9,"currentStep":"attest:scout","nextPassAt":null}
+{"ts":"2026-12-22T19:17:39.548Z","pass":9,"event":"scout_report","repo":"attest","findings":0,"agentError":null,"modelCallsTonight":93,"modelCallLimit":200}
+{"ts":"2026-12-22T19:17:39.548Z","pass":9,"event":"step_finish","repo":"attest","stage":"scout","durationMs":2037262}
+{"ts":"2026-12-22T19:17:39.564Z","pass":9,"event":"step_start","repo":"attest","stage":"fixer","attempt":1}
+{"ts":"2026-12-22T19:17:39.566Z","pass":9,"event":"fixer_report","repo":"attest","kept":0,"tried":0,"blocked":null,"agentError":null,"pullRequest":null,"modelCallsTonight":93}
+{"ts":"2026-12-22T19:17:39.566Z","pass":9,"event":"step_finish","repo":"attest","stage":"fixer","durationMs":2}
+{"ts":"2026-12-22T19:17:39.583Z","pass":9,"event":"step_start","repo":"attest","stage":"reporter","attempt":1}
+{"ts":"2026-12-22T19:17:39.584Z","pass":9,"event":"reporter_note","repo":"attest","agentError":null,"modelCallsTonight":93}
+{"ts":"2026-12-22T19:17:39.593Z","pass":9,"event":"step_finish","repo":"attest","stage":"reporter","durationMs":10}
+{"ts":"2026-12-22T19:17:39.599Z","event":"pass_finish","pass":9,"done":6,"skipped":0,"failed":0}
+{"ts":"2026-12-22T19:17:39.608Z","event":"night_end","passes":9,"end":"2026-12-22T18:00:00.000Z"}

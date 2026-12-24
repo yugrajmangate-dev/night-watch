@@ -1,0 +1,46 @@
+{
+  "repo": "attest",
+  "model": "google:gemini-3.5-flash-lite",
+  "agentError": null,
+  "calledByAgent": [
+    "sync",
+    "outdated",
+    "audit",
+    "tests",
+    "links",
+    "docs_drift"
+  ],
+  "checks": [
+    {
+      "check": "sync",
+      "status": "ok",
+      "summary": "pulled main at eeb68fe"
+    },
+    {
+      "check": "outdated",
+      "status": "error",
+      "summary": "npm ci failed: .4.2\nnpm warn   node_modules/@atlaskit/modal-dialog\nnpm warn\nnpm warn Conflicting peer dependency: react@16.14.0\nnpm warn node_modules/react\nnpm warn   peer react@\"^16.3.0\" from react-scrolllock@5.0.1\nnpm warn   node_modules/@atlaskit/modal-dialog/node_modules/react-scrolllock\nnpm warn     react-scrolllock@\"^5.0.1\" from @atlaskit/modal-dialog@17.4.2\nnpm warn     node_modules/@atlaskit/modal-dialog"
+    },
+    {
+      "check": "audit",
+      "status": "error",
+      "summary": "npm audit gave no JSON: "
+    },
+    {
+      "check": "tests",
+      "status": "error",
+      "summary": "npm ci failed: .4.2\nnpm warn   node_modules/@atlaskit/modal-dialog\nnpm warn\nnpm warn Conflicting peer dependency: react@16.14.0\nnpm warn node_modules/react\nnpm warn   peer react@\"^16.3.0\" from react-scrolllock@5.0.1\nnpm warn   node_modules/@atlaskit/modal-dialog/node_modules/react-scrolllock\nnpm warn     react-scrolllock@\"^5.0.1\" from @atlaskit/modal-dialog@17.4.2\nnpm warn     node_modules/@atlaskit/modal-dialog"
+    },
+    {
+      "check": "links",
+      "status": "ok",
+      "summary": "no public links in the README"
+    },
+    {
+      "check": "docs_drift",
+      "status": "ok",
+      "summary": "3 scripts and 0 env vars compared, 0 mismatches"
+    }
+  ],
+  "findings": []
+}

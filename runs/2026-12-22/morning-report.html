@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning report, 2026-12-22</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --ink: #1f2430; --dim: #666c7a; --line: #dddcd5; --card: #fff;
+  --good: #1d7a4c; --warn: #9a6200; --bad: #b3261e; --link: #2456a6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14171f; --ink: #e6e7ea; --dim: #9aa1b0; --line: #2d3240; --card: #1b1f2a;
+  --good: #63c896; --warn: #e2ad55; --bad: #f28b82; --link: #8ab4f8; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 880px; padding: 32px 20px; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, sans-serif; }
+h1 { font-size: 26px; margin: 0; } h2 { font-size: 18px; margin: 32px 0 8px; } h3 { font-size: 16px; margin: 20px 0 4px; }
+p { margin: 4px 0 8px; } small, footer, .sub, .apply { color: var(--dim); font-weight: 400; } a { color: var(--link); }
+.tldr { margin: 18px 0; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.tldr p { margin: 3px 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--dim); font-weight: 500; }
+th, td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+td:first-child { white-space: nowrap; font-weight: 600; }
+.good td:first-child { color: var(--good); } .warn td:first-child { color: var(--warn); } .bad td:first-child { color: var(--bad); }
+code { font-size: 13px; overflow-wrap: anywhere; } ul { margin: 4px 0; padding-left: 20px; } footer { margin-top: 28px; font-size: 13px; }
+@media print { body { padding: 0; font-size: 12px; } table { font-size: 11px; } h2 { margin-top: 16px; } .repo { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Morning report</h1>
+<p class="sub">2026-12-22</p>
+<div class="tldr">
+<p><strong>Checked:</strong> 2 repos, 7 of 10 checks ran. Tests pass in: none.</p>
+<p><strong>Fixed:</strong> nothing; nothing was pushed.</p>
+<p><strong>Needs you:</strong> 6 items, first: 2 vulnerable packages in apptrack. 5 things went wrong or was missed, listed below.</p>
+</div>
+<h2>Across the night</h2>
+<ul>
+<li>9 passes from 15:44 to 00:47; 9 finished.</li>
+<li>apptrack, pass 1 to pass 9: 2 new findings: server: npm test did not finish in 600 s, client: @vitejs/plugin-react 6.3.1 can go to 6.4.0; tests went from &quot;client: no test script in package.json; server: npm test passed&quot; to &quot;client: no test script in package.json; server: npm test did not finish in 600 s&quot;.</li>
+<li>attest, pass 1 to pass 9: 24 findings gone: @atlaskit/adf-schema has a known high vulnerability, @atlaskit/adf-schema-generator has a known high vulnerabili…, @atlaskit/adf-utils has a known high vulnerability and 21 more; tests went from &quot;npm test passed&quot; to &quot;npm ci failed: .4.2
+npm warn   node_modules/@atlaskit/modal-dialog
+npm warn
+npm warn Conflicting peer dependency: react@16.14.0
+npm warn node_modules/react
+npm warn   peer react@&quot;^16.3.0&quot; from react-scrolllock@5.0.1
+npm warn   node_modules/@atlaskit/modal-dialog/node_modules/react-scrolllock
+npm warn     react-scrolllock@&quot;^5.0.1&quot; from @atlaskit/modal-dialog@17.4.2
+npm warn     node_modules/@atlaskit/modal-dialog&quot;; verified fixes went from 4 to 0.</li>
+</ul>
+<h2>What was checked</h2>
+<section class="repo">
+<h3>apptrack <small>pulled main at 44ef1f8</small></h3>
+<p>Server tests timed out and server mongodb has a critical vulnerability. Fix server tests in package.json first.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Fixed</th><th scope="col">Needs you</th></tr></thead><tbody>
+<tr class="warn"><td>Tests (client)</td><td>no test script in package.json</td><td>0</td><td>1</td></tr>
+<tr class="bad"><td>Tests (server)</td><td>npm test did not finish in 600 s</td><td>0</td><td>1</td></tr>
+<tr class="good"><td>Vulnerabilities (client)</td><td>0 vulnerable packages</td><td>–</td><td>–</td></tr>
+<tr class="bad"><td>Vulnerabilities (server)</td><td>2 vulnerable packages</td><td>0</td><td>2</td></tr>
+<tr class="warn"><td>Dependencies (client)</td><td>2 outdated packages</td><td>0</td><td>2</td></tr>
+<tr class="warn"><td>Dependencies (server)</td><td>1 outdated packages</td><td>0</td><td>1</td></tr>
+<tr class="good"><td>README links</td><td>no public links in the README</td><td>–</td><td>–</td></tr>
+<tr class="good"><td>README vs code</td><td>0 scripts and 0 env vars compared, 0 mismatches</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+
+
+</section>
+<section class="repo">
+<h3>attest <small>pulled main at eeb68fe</small></h3>
+<p>No problems in what could be checked, but 3 checks did not run.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Fixed</th><th scope="col">Needs you</th></tr></thead><tbody>
+<tr class="warn"><td>Tests</td><td>Could not run: npm ci failed: .4.2 npm warn node_modules/@atlaskit/modal-dialog npm warn npm warn Conflicting peer depe…</td><td>–</td><td>–</td></tr>
+<tr class="warn"><td>Vulnerabilities</td><td>Could not run: npm audit gave no JSON:</td><td>–</td><td>–</td></tr>
+<tr class="warn"><td>Dependencies</td><td>Could not run: npm ci failed: .4.2 npm warn node_modules/@atlaskit/modal-dialog npm warn npm warn Conflicting peer depe…</td><td>–</td><td>–</td></tr>
+<tr class="good"><td>README links</td><td>no public links in the README</td><td>–</td><td>–</td></tr>
+<tr class="good"><td>README vs code</td><td>3 scripts and 0 env vars compared, 0 mismatches</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+
+
+</section>
+<h2>Fixed and verified</h2>
+<p>Nothing was fixed tonight.</p>
+<h2>Needs a human</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Severity</th><th scope="col">Repo</th><th scope="col">What</th><th scope="col">Why it is yours</th></tr></thead><tbody>
+<tr class="bad"><td>critical</td><td>apptrack</td><td>2 vulnerable packages: server/mongodb, server/mongoose</td><td>2 need a breaking update.</td></tr>
+<tr class="bad"><td>high</td><td>apptrack</td><td>server: npm test did not finish in 600 s</td><td>Server tests timed out and failed to complete, breaking the main branch build.</td></tr>
+<tr class="warn"><td>medium</td><td>apptrack</td><td>client: No test script</td><td>Client package.json lacks a test script, preventing automated verification of changes.</td></tr>
+<tr class="warn"><td>medium</td><td>apptrack</td><td>1 bigger update: server/mongoose</td><td>Major or 0.x updates can break things; read the changelogs first.</td></tr>
+<tr class="quiet"><td>low</td><td>apptrack</td><td>client: @vitejs/plugin-react 6.3.1 can go to 6.4.0</td><td>Not tried: no passing tests in client to verify a fix with (no test script in package.json)</td></tr>
+<tr class="quiet"><td>low</td><td>apptrack</td><td>client: vite 8.4.4 can go to 8.4.5</td><td>Not tried: no passing tests in client to verify a fix with (no test script in package.json)</td></tr>
+</tbody></table></div>
+<h2>What went wrong in the night</h2>
+<ul>
+<li>apptrack: no fix was tried: no passing tests in client to verify a fix with (no test script in package.json).</li>
+<li>attest: the Dependencies check could not run (npm ci failed: .4.2 npm warn node_modules/@atlaskit/modal-dialog npm warn npm warn Conflicting peer dependency: react@16.14.0 npm warn node_modules/react npm warn peer react@&quot;^16.3.0&quot; from react-scro…).</li>
+<li>attest: the Vulnerabilities check could not run (npm audit gave no JSON:).</li>
+<li>attest: the Tests check could not run (npm ci failed: .4.2 npm warn node_modules/@atlaskit/modal-dialog npm warn npm warn Conflicting peer dependency: react@16.14.0 npm warn node_modules/react npm warn peer react@&quot;^16.3.0&quot; from react-scro…).</li>
+<li>The model was busy or rate-limited; 2 calls had to be sent again.</li>
+</ul>
+<footer>Night Watch, 15:44 to 00:47, 93 model calls. <a href="log.jsonl">Full log</a></footer>
+</body>
+</html>

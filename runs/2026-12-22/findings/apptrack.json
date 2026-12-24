@@ -1,0 +1,198 @@
+{
+  "repo": "apptrack",
+  "model": "google:gemini-3.5-flash-lite",
+  "agentError": null,
+  "calledByAgent": [
+    "sync",
+    "outdated",
+    "audit",
+    "tests",
+    "links",
+    "docs_drift"
+  ],
+  "checks": [
+    {
+      "check": "sync",
+      "status": "ok",
+      "summary": "pulled main at 44ef1f8"
+    },
+    {
+      "check": "outdated",
+      "status": "issues",
+      "summary": "client: 2 outdated packages; server: 1 outdated packages",
+      "folders": [
+        {
+          "folder": "client",
+          "status": "issues",
+          "summary": "2 outdated packages"
+        },
+        {
+          "folder": "server",
+          "status": "issues",
+          "summary": "1 outdated packages"
+        }
+      ]
+    },
+    {
+      "check": "audit",
+      "status": "issues",
+      "summary": "client: 0 vulnerable packages; server: 2 vulnerable packages",
+      "folders": [
+        {
+          "folder": "client",
+          "status": "ok",
+          "summary": "0 vulnerable packages"
+        },
+        {
+          "folder": "server",
+          "status": "issues",
+          "summary": "2 vulnerable packages"
+        }
+      ]
+    },
+    {
+      "check": "tests",
+      "status": "issues",
+      "summary": "client: no test script in package.json; server: npm test did not finish in 600 s",
+      "folders": [
+        {
+          "folder": "client",
+          "status": "issues",
+          "summary": "no test script in package.json"
+        },
+        {
+          "folder": "server",
+          "status": "issues",
+          "summary": "npm test did not finish in 600 s"
+        }
+      ]
+    },
+    {
+      "check": "links",
+      "status": "ok",
+      "summary": "no public links in the README"
+    },
+    {
+      "check": "docs_drift",
+      "status": "ok",
+      "summary": "0 scripts and 0 env vars compared, 0 mismatches"
+    }
+  ],
+  "findings": [
+    {
+      "id": "audit:server/mongodb",
+      "title": "server: mongodb has a known critical vulnerability",
+      "severity": "critical",
+      "reason": "Critical vulnerability in MongoDB Node.js driver allows traffic redirection outside domain.",
+      "data": {
+        "package": "mongodb",
+        "direct": false,
+        "range": "3.3.3 - 7.9.0-dev.20261119.sha.37e6a04c",
+        "advisory": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c",
+        "fixAvailable": true,
+        "fix": {
+          "package": "mongoose",
+          "version": "9.13.6",
+          "major": true
+        },
+        "folder": "server"
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "audit:server/mongoose",
+      "title": "server: mongoose has a known critical vulnerability",
+      "severity": "critical",
+      "reason": "Mongoose depends on the vulnerable MongoDB driver, introducing a critical security risk.",
+      "data": {
+        "package": "mongoose",
+        "direct": true,
+        "range": "0.0.3 - 0.0.6 || 5.7.6 - 9.11.4",
+        "advisory": null,
+        "fixAvailable": true,
+        "fix": {
+          "package": "mongoose",
+          "version": "9.13.6",
+          "major": true
+        },
+        "folder": "server"
+      },
+      "check": "audit",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "tests:server/failing",
+      "title": "server: npm test did not finish in 600 s",
+      "severity": "high",
+      "reason": "Server tests timed out and failed to complete, breaking the main branch build.",
+      "data": {
+        "exitCode": null,
+        "timedOut": true,
+        "output": "> apptrack-server@1.0.0 test\n> node --test test/",
+        "folder": "server"
+      },
+      "check": "tests",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:server/mongoose",
+      "title": "server: mongoose 8.24.15 can go to 9.13.6",
+      "severity": "medium",
+      "reason": "Major update available for Mongoose on the server, impacting compatibility.",
+      "data": {
+        "package": "mongoose",
+        "current": "8.24.15",
+        "wanted": "8.24.15",
+        "latest": "9.13.6",
+        "update": "major",
+        "folder": "server"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "tests:client/missing",
+      "title": "client: No test script",
+      "severity": "medium",
+      "reason": "Client package.json lacks a test script, preventing automated verification of changes.",
+      "data": {
+        "folder": "client"
+      },
+      "check": "tests",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:client/@vitejs/plugin-react",
+      "title": "client: @vitejs/plugin-react 6.3.1 can go to 6.4.0",
+      "severity": "low",
+      "reason": "Minor update available for Vite plugin-react in the client app.",
+      "data": {
+        "package": "@vitejs/plugin-react",
+        "current": "6.3.1",
+        "wanted": "6.4.0",
+        "latest": "6.4.0",
+        "update": "minor",
+        "folder": "client"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    },
+    {
+      "id": "outdated:client/vite",
+      "title": "client: vite 8.4.4 can go to 8.4.5",
+      "severity": "low",
+      "reason": "Patch update available for Vite in the client app.",
+      "data": {
+        "package": "vite",
+        "current": "8.4.4",
+        "wanted": "8.4.5",
+        "latest": "8.4.5",
+        "update": "patch",
+        "folder": "client"
+      },
+      "check": "outdated",
+      "ratedBy": "agent"
+    }
+  ]
+}
