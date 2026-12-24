@@ -57,3 +57,6 @@
 - `NIGHT_MAX_MODEL_CALLS` counts every request, retries included, in `state/<date>/model-calls.json`, so a
   restart does not reset it. HTTP 429 and 503 are retried up to 5 times with exponential backoff.
 - One run outside the night's ledger: `npm run scout -- apptrack`. It shares the night's model budget.
+
+## Lesson: overnight runs on a MacBook (2026-12-24)
+`caffeinate -i -s` does not stop sleep when the lid is closed on battery (`-s` only applies on AC). The Dec 22 run lost 3 hours this way. For an unattended run: AC power, lid open, then confirm afterwards with `pmset -g log | grep -i clamshell` and the heartbeat gaps in log.jsonl.
